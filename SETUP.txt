@@ -1,0 +1,9 @@
+BEFORE PUBLISHING
+1. Replace draft self-assessment in index.html with your final text.
+2. Replace earlier narrative drafts in software.html, algorithms.html and databases.html with your final text. Remove draft notices. Confirm course dates.
+3. Add your video link to review.html, remove notice.
+4. Verify all source files are safe to publish, especially credentials. Rotate any previously exposed password.
+5. Open index.html locally, check all pages and links.
+6. Create public GitHub repository, upload CONTENTS of this folder to main branch root. Settings > Pages > Deploy from a branch > main / (root) > Save.
+7. Check published URL and submit it along with required Word files, code and video.
+Testing evidence is historical; runtime tests not rerun here.

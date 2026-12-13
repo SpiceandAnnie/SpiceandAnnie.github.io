@@ -1,0 +1,628 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ABCU Course Planner | Anilenis Acosta Batista</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html">Anilenis Acosta Batista</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="review.html">Code review</a><a href="software.html">Software engineering</a><a href="algorithms.html" aria-current="page">Algorithms</a><a href="databases.html">Databases</a></nav></div></header><main id="main" class="wrap"><p class="eyebrow">CS 499 · Computer Science ePortfolio</p><h1>ABCU Course Planner</h1><p class="tag">Algorithms and data structures</p><p>Directed graph, DFS cycle detection, topological sorting and CSV validation.</p><h2>Artifact narrative</h2><div class="notice">Earlier narrative draft shown below. Replace with your final revised narrative and verify the original course term before publishing.</div><p>CS 499 Milestone Three
+Algorithms and Data Structures Enhancement</p><h3>Artifact Description</h3><p>The artifact selected for this enhancement is the ABCU Course Planner, a C++ application originally developed for CS 300 during . The original application loads course information from a CSV file, stores courses in an unordered map, displays an alphanumeric course list, and allows users to look up individual courses and their prerequisites. Although the application supports efficient course lookup, its original design does not determine whether prerequisite relationships are circular or generate a valid course completion order.</p><h3>Justification and Enhancements</h3><p>I selected this artifact because it provides an opportunity to apply more advanced data structures and algorithms to an existing computing solution. The original unordered map supports average constant-time course lookup, while vectors store prerequisite information. The enhanced application preserves these structures and introduces a directed graph represented by an adjacency list. Each course is a vertex, and each edge points from a prerequisite to a course that depends on it.</p><p>Depth-first search (DFS) identifies cycles by distinguishing unvisited, active, and finished vertices. An edge to an active vertex indicates a circular prerequisite relationship. If the graph is valid, Kahn’s topological sorting algorithm uses a queue and prerequisite counts to produce an order in which every prerequisite appears before its dependent course. The CSV parser also validates required fields, supports quoted fields, and rejects malformed records. Duplicate course records no longer overwrite or merge with the first valid record, and repeated prerequisites are removed.</p><h3>Course Outcome Alignment</h3><p>This enhancement demonstrates progress toward Outcome 3 by applying graph algorithms and evaluating their efficiency and design trade-offs. With V courses and E prerequisite relationships, graph construction, DFS, and topological sorting take expected O(V + E) time with hash-based storage. The graph requires O(V + E) space, while recursive DFS may use O(V) stack space. This approach requires additional memory compared with the original lookup-only functionality but enables prerequisite-aware planning. The enhancement also supports Outcome 4 through the use of appropriate C++ standard library structures and Outcome 5 through defensive input validation.</p><h3>Reflection on the Enhancement Process</h3><p>The enhancement illustrates the difference between storing prerequisite information and analyzing relationships among courses. A significant design consideration was choosing the direction of graph edges so that topological sorting produces prerequisites before dependent courses. Another consideration was separating cycle detection from course ordering so that invalid graphs do not produce misleading plans. The first-valid-record duplicate policy prevents conflicting rows from silently changing course information.</p><p>The enhanced application was compiled with C++11 and tested using five synthetic datasets covering valid ordering, circular relationships, missing prerequisites, duplicate and malformed records, and self-referencing courses. All five functional test scenarios passed. The original course dataset was not available for this verification, so testing it remains a next step.</p><h2>Instructor feedback and final refinement</h2><p>The instructor positively evaluated this enhancement and its narrative. No specific technical corrections were requested; the final portfolio emphasizes clear presentation and accurate documentation of the existing work.</p><h2>Original</h2><details><summary>original/ProjectTwo.cpp</summary><p><a href="artifacts/algorithms/original/ProjectTwo.cpp">Open source file</a></p><pre><code>#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;vector&gt;
+
+using namespace std;
+
+// -----------------------------
+// Struct for holding course info
+// -----------------------------
+struct Course {
+    string number;                 // Example: &quot;CSCI300&quot;
+    string title;                  // Example: &quot;Introduction to Algorithms&quot;
+    vector&lt;string&gt; prereqs;        // Example: {&quot;CSCI200&quot;, &quot;MATH201&quot;}
+};
+
+// -----------------------------
+// Helper functions
+// -----------------------------
+
+// Removes extra spaces or carriage returns (like from Windows files)
+void trimInPlace(string&amp; s) {
+    auto notSpace = [](int ch) { return !isspace(ch); };
+    s.erase(s.begin(), find_if(s.begin(), s.end(), notSpace));
+    s.erase(find_if(s.rbegin(), s.rend(), notSpace).base(), s.end());
+}
+
+// Makes course numbers uppercase so lookups are case-insensitive
+string toUpper(string s) {
+    for (char&amp; c : s) {
+        c = static_cast&lt;char&gt;(toupper(static_cast&lt;unsigned char&gt;(c)));
+    }
+    return s;
+}
+
+// Simple CSV split by commas (this file doesn’t have quotes)
+vector&lt;string&gt; splitCSV(const string&amp; line) {
+    vector&lt;string&gt; parts;
+    string field;
+    istringstream ss(line);
+    while (getline(ss, field, &#x27;,&#x27;)) {
+        trimInPlace(field);
+        parts.push_back(field);
+    }
+    return parts;
+}
+
+// -----------------------------
+// File loading &amp; data setup
+// -----------------------------
+
+bool loadCoursesFromFile(
+    const string&amp; filename,
+    unordered_map&lt;string, Course&gt;&amp; index,
+    vector&lt;string&gt;&amp; allKeys,
+    vector&lt;string&gt;&amp; warnings
+) {
+    index.clear();
+    allKeys.clear();
+    warnings.clear();
+
+    ifstream fin(filename);
+    if (!fin.is_open()) {
+        cerr &lt;&lt; &quot;Error: Could not open file \&quot;&quot; &lt;&lt; filename &lt;&lt; &quot;\&quot;.\n&quot;;
+        return false;
+    }
+
+    string line;
+    size_t lineNum = 0;
+    vector&lt;vector&lt;string&gt;&gt; rawRows;
+
+    // Read through each line of the file
+    while (getline(fin, line)) {
+        lineNum++;
+        trimInPlace(line);
+        if (line.empty()) continue;
+
+        auto fields = splitCSV(line);
+        if (fields.size() &lt; 2) {
+            ostringstream msg;
+            msg &lt;&lt; &quot;Line &quot; &lt;&lt; lineNum &lt;&lt; &quot; is missing a title or course number.&quot;;
+            warnings.push_back(msg.str());
+            continue;
+        }
+        rawRows.push_back(fields);
+    }
+    fin.close();
+
+    // First pass: create courses
+    for (const auto&amp; fields : rawRows) {
+        Course c;
+        c.number = toUpper(fields[0]);
+        c.title = fields[1];
+
+        if (index.count(c.number)) {
+            ostringstream msg;
+            msg &lt;&lt; &quot;Duplicate course found for &quot; &lt;&lt; c.number &lt;&lt; &quot;. Using last entry.&quot;;
+            warnings.push_back(msg.str());
+        }
+
+        index[c.number] = c;
+    }
+
+    // Second pass: add prerequisites
+    for (const auto&amp; fields : rawRows) {
+        string key = toUpper(fields[0]);
+        auto&amp; course = index[key];
+
+        for (size_t i = 2; i &lt; fields.size(); i++) {
+            string prereq = toUpper(fields[i]);
+            if (!prereq.empty()) course.prereqs.push_back(prereq);
+        }
+    }
+
+    // Store course keys for sorting later
+    for (const auto&amp; kv : index) {
+        allKeys.push_back(kv.first);
+    }
+
+    // Check for missing prereqs
+    for (const auto&amp; kv : index) {
+        for (const auto&amp; p : kv.second.prereqs) {
+            if (!index.count(p)) {
+                ostringstream msg;
+                msg &lt;&lt; &quot;Warning: &quot; &lt;&lt; kv.first &lt;&lt; &quot; lists prerequisite &quot; &lt;&lt; p &lt;&lt; &quot; that isn’t in the file.&quot;;
+                warnings.push_back(msg.str());
+            }
+        }
+    }
+
+    return true;
+}
+
+// -----------------------------
+// Menu + print functions
+// -----------------------------
+
+// Prints main menu
+void printMenu() {
+    cout &lt;&lt; &quot;\n1. Load Data Structure.\n&quot;;
+    cout &lt;&lt; &quot;2. Print Course List.\n&quot;;
+    cout &lt;&lt; &quot;3. Print Course.\n&quot;;
+    cout &lt;&lt; &quot;9. Exit\n\n&quot;;
+}
+
+// Prints all courses alphabetically
+void printSortedCourseList(const unordered_map&lt;string, Course&gt;&amp; index, vector&lt;string&gt; keys) {
+    if (index.empty()) {
+        cout &lt;&lt; &quot;Error: No data loaded yet. Choose option 1 first.\n&quot;;
+        return;
+    }
+
+    sort(keys.begin(), keys.end());
+
+    cout &lt;&lt; &quot;Here is a course list:\n\n&quot;;
+    for (const auto&amp; key : keys) {
+        cout &lt;&lt; key &lt;&lt; &quot;, &quot; &lt;&lt; index.at(key).title &lt;&lt; endl;
+    }
+    cout &lt;&lt; endl;
+}
+
+// Prints info for a single course and its prerequisites
+void printOneCourse(const unordered_map&lt;string, Course&gt;&amp; index, const string&amp; userInput) {
+    if (index.empty()) {
+        cout &lt;&lt; &quot;Error: No data loaded yet. Choose option 1 first.\n&quot;;
+        return;
+    }
+
+    string key = toUpper(userInput);
+    auto it = index.find(key);
+    if (it == index.end()) {
+        cout &lt;&lt; &quot;Error: Course \&quot;&quot; &lt;&lt; userInput &lt;&lt; &quot;\&quot; not found.\n&quot;;
+        return;
+    }
+
+    const Course&amp; c = it-&gt;second;
+    cout &lt;&lt; c.number &lt;&lt; &quot;, &quot; &lt;&lt; c.title &lt;&lt; endl;
+
+    if (c.prereqs.empty()) {
+        cout &lt;&lt; &quot;Prerequisites: None\n\n&quot;;
+        return;
+    }
+
+    cout &lt;&lt; &quot;Prerequisites: &quot;;
+    for (size_t i = 0; i &lt; c.prereqs.size(); i++) {
+        const string&amp; pNum = c.prereqs[i];
+        auto pIt = index.find(pNum);
+        if (pIt != index.end()) {
+            cout &lt;&lt; pIt-&gt;second.number &lt;&lt; &quot; (&quot; &lt;&lt; pIt-&gt;second.title &lt;&lt; &quot;)&quot;;
+        } else {
+            cout &lt;&lt; pNum &lt;&lt; &quot; (Unknown)&quot;;
+        }
+        if (i + 1 &lt; c.prereqs.size()) cout &lt;&lt; &quot;, &quot;;
+    }
+    cout &lt;&lt; &quot;\n\n&quot;;
+}
+
+// -----------------------------
+// Main program
+// -----------------------------
+int main() {
+    unordered_map&lt;string, Course&gt; index;
+    vector&lt;string&gt; allKeys;
+    vector&lt;string&gt; warnings;
+    bool loaded = false;
+
+    cout &lt;&lt; &quot;Welcome to the Course Planner!\n\n&quot;;
+
+    while (true) {
+        printMenu();
+        cout &lt;&lt; &quot;What would you like to do? &quot;;
+
+        string choice;
+        getline(cin, choice);
+        trimInPlace(choice);
+
+        if (choice.empty()) {
+            cout &lt;&lt; &quot;Please enter a menu option (1, 2, 3, or 9).\n&quot;;
+            continue;
+        }
+
+        if (!all_of(choice.begin(), choice.end(), ::isdigit)) {
+            cout &lt;&lt; choice &lt;&lt; &quot; is not a valid option.\n&quot;;
+            continue;
+        }
+
+        int option = stoi(choice);
+
+        if (option == 1) {
+            cout &lt;&lt; &quot;Enter file name (press Enter to use default CSV): &quot;;
+            string filename;
+            getline(cin, filename);
+            trimInPlace(filename);
+
+            if (filename.empty()) filename = &quot;CS 300 ABCU_Advising_Program_Input.csv&quot;;
+
+            if (loadCoursesFromFile(filename, index, allKeys, warnings)) {
+                loaded = true;
+                cout &lt;&lt; &quot;Data loaded successfully from \&quot;&quot; &lt;&lt; filename &lt;&lt; &quot;\&quot;.\n&quot;;
+
+                // Show warnings if any
+                for (const auto&amp; w : warnings) cout &lt;&lt; w &lt;&lt; endl;
+            } else {
+                loaded = false;
+                cout &lt;&lt; &quot;Failed to load data. Check the file name or format.\n&quot;;
+            }
+        }
+        else if (option == 2) {
+            if (!loaded) cout &lt;&lt; &quot;Please load data first.\n&quot;;
+            else printSortedCourseList(index, allKeys);
+        }
+        else if (option == 3) {
+            if (!loaded) cout &lt;&lt; &quot;Please load data first.\n&quot;;
+            else {
+                cout &lt;&lt; &quot;Enter course number: &quot;;
+                string courseNum;
+                getline(cin, courseNum);
+                trimInPlace(courseNum);
+                printOneCourse(index, courseNum);
+            }
+        }
+        else if (option == 9) {
+            cout &lt;&lt; &quot;Thank you for using the Course Planner! Goodbye!\n&quot;;
+            break;
+        }
+        else {
+            cout &lt;&lt; option &lt;&lt; &quot; is not a valid option.\n&quot;;
+        }
+    }
+
+    return 0;
+}
+</code></pre></details><h2>Enhanced</h2><details><summary>enhanced/ProjectTwo.cpp</summary><p><a href="artifacts/algorithms/enhanced/ProjectTwo.cpp">Open source file</a></p><pre><code>#include &lt;algorithm&gt;
+#include &lt;cctype&gt;
+#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+#include &lt;sstream&gt;
+#include &lt;string&gt;
+#include &lt;unordered_map&gt;
+#include &lt;vector&gt;
+#include &lt;unordered_set&gt;
+#include &lt;queue&gt;
+
+using namespace std;
+
+// -----------------------------
+// Struct for holding course info
+// -----------------------------
+struct Course {
+    string number;                 // Example: &quot;CSCI300&quot;
+    string title;                  // Example: &quot;Introduction to Algorithms&quot;
+    vector&lt;string&gt; prereqs;        // Example: {&quot;CSCI200&quot;, &quot;MATH201&quot;}
+};
+
+// -----------------------------
+// Helper functions
+// -----------------------------
+
+// Removes extra spaces or carriage returns (like from Windows files)
+void trimInPlace(string&amp; s) {
+    auto notSpace = [](unsigned char ch) { return !isspace(ch); };
+    s.erase(s.begin(), find_if(s.begin(), s.end(), notSpace));
+    s.erase(find_if(s.rbegin(), s.rend(), notSpace).base(), s.end());
+}
+
+// Makes course numbers uppercase so lookups are case-insensitive
+string toUpper(string s) {
+    for (char&amp; c : s) {
+        c = static_cast&lt;char&gt;(toupper(static_cast&lt;unsigned char&gt;(c)));
+    }
+    return s;
+}
+
+// Parse one CSV record, including quoted fields and escaped quotes.
+// Multiline quoted records are not supported by this course-file format.
+bool splitCSV(const string&amp; line, vector&lt;string&gt;&amp; parts) {
+    string field;
+    bool quoted = false, closed = false;
+    for (size_t i = 0; i &lt; line.size(); ++i) {
+        char ch = line[i];
+        if (quoted) {
+            if (ch == &#x27;&quot;&#x27;) {
+                if (i + 1 &lt; line.size() &amp;&amp; line[i + 1] == &#x27;&quot;&#x27;) {
+                    field += &#x27;&quot;&#x27;; ++i;
+                } else { quoted = false; closed = true; }
+            } else field += ch;
+        } else if (ch == &#x27;,&#x27;) {
+            trimInPlace(field); parts.push_back(field);
+            field.clear(); closed = false;
+        } else if (ch == &#x27;&quot;&#x27;) {
+            trimInPlace(field);
+            if (closed || !field.empty()) return false;
+            quoted = true;
+        } else if (closed) {
+            if (!isspace(static_cast&lt;unsigned char&gt;(ch))) return false;
+        } else field += ch;
+    }
+    if (quoted) return false;
+    trimInPlace(field); parts.push_back(field);
+    return true;
+}
+
+// Keep the first valid record for each normalized course ID.
+// Reject malformed rows and deduplicate prerequisite IDs.
+bool loadCoursesFromFile(const string&amp; filename,
+    unordered_map&lt;string, Course&gt;&amp; index, vector&lt;string&gt;&amp; allKeys,
+    vector&lt;string&gt;&amp; warnings) {
+    index.clear(); allKeys.clear(); warnings.clear();
+    ifstream fin(filename);
+    if (!fin) return false;
+    string line;
+    size_t lineNum = 0;
+    while (getline(fin, line)) {
+        ++lineNum;
+        trimInPlace(line);
+        if (line.empty()) continue;
+        vector&lt;string&gt; fields;
+        if (!splitCSV(line, fields) || fields.size() &lt; 2 ||
+            fields[0].empty() || fields[1].empty()) {
+            warnings.push_back(&quot;Malformed record at line &quot; + to_string(lineNum));
+            continue;
+        }
+        Course c{toUpper(fields[0]), fields[1], {}};
+        if (index.count(c.number)) {
+            warnings.push_back(&quot;Duplicate course &quot; + c.number + &quot;: keeping first record.&quot;);
+            continue;
+        }
+        unordered_set&lt;string&gt; seen;
+        bool valid = true;
+        for (size_t i = 2; i &lt; fields.size(); ++i) {
+            string id = toUpper(fields[i]);
+            if (id.empty()) {
+                warnings.push_back(&quot;Empty prerequisite at line &quot; + to_string(lineNum));
+                valid = false; break;
+            }
+            if (seen.insert(id).second) c.prereqs.push_back(id);
+            else warnings.push_back(&quot;Duplicate prerequisite &quot; + id + &quot; in &quot; + c.number);
+        }
+        if (!valid) continue;
+        allKeys.push_back(c.number);
+        index.emplace(c.number, c);
+    }
+    if (fin.bad()) return false;
+    for (const auto&amp; key : allKeys) {
+        for (const auto&amp; prereq : index.at(key).prereqs) {
+            if (!index.count(prereq))
+                warnings.push_back(key + &quot; lists missing prerequisite &quot; + prereq);
+        }
+    }
+    return !index.empty();
+}
+
+// Adjacency list: prerequisite -&gt; courses that depend on it.
+using Graph = unordered_map&lt;string, vector&lt;string&gt;&gt;;
+bool buildGraph(const unordered_map&lt;string, Course&gt;&amp; index,
+                const vector&lt;string&gt;&amp; keys, Graph&amp; graph) {
+    graph.clear();
+    for (const auto&amp; key : keys) graph.emplace(key, vector&lt;string&gt;{});
+    for (const auto&amp; key : keys) {
+        for (const auto&amp; prereq : index.at(key).prereqs) {
+            if (!graph.count(prereq)) {
+                cout &lt;&lt; &quot;Missing prerequisite: &quot; &lt;&lt; prereq &lt;&lt; &quot; for &quot; &lt;&lt; key &lt;&lt; &quot;\n&quot;;
+                return false;
+            }
+            graph.at(prereq).push_back(key);
+        }
+    }
+    return true;
+}
+
+// DFS colors: 0 = unvisited, 1 = active, 2 = finished.
+// An edge to an active vertex indicates a directed cycle.
+bool hasCycleDFS(const string&amp; key, const Graph&amp; graph,
+                 unordered_map&lt;string, int&gt;&amp; color) {
+    color[key] = 1;
+    for (const auto&amp; next : graph.at(key)) {
+        if (color[next] == 1) return true;
+        if (color[next] == 0 &amp;&amp; hasCycleDFS(next, graph, color)) return true;
+    }
+    color[key] = 2;
+    return false;
+}
+
+bool validateGraph(const Graph&amp; graph, const vector&lt;string&gt;&amp; keys) {
+    unordered_map&lt;string, int&gt; color;
+    for (const auto&amp; key : keys) {
+        if (color[key] == 0 &amp;&amp; hasCycleDFS(key, graph, color)) {
+            cout &lt;&lt; &quot;Circular prerequisite relationship detected.\n&quot;;
+            return false;
+        }
+    }
+    return true;
+}
+
+// Kahn&#x27;s topological sort: process courses with no remaining prerequisites.
+vector&lt;string&gt; topologicalSort(const Graph&amp; graph, const vector&lt;string&gt;&amp; keys) {
+    unordered_map&lt;string, size_t&gt; indegree;
+    for (const auto&amp; key : keys) indegree[key] = 0;
+    for (const auto&amp; entry : graph)
+        for (const auto&amp; next : entry.second) ++indegree[next];
+    queue&lt;string&gt; ready;
+    for (const auto&amp; key : keys) if (indegree[key] == 0) ready.push(key);
+    vector&lt;string&gt; order;
+    while (!ready.empty()) {
+        string key = ready.front(); ready.pop();
+        order.push_back(key);
+        for (const auto&amp; next : graph.at(key))
+            if (--indegree[next] == 0) ready.push(next);
+    }
+    if (order.size() != keys.size()) order.clear();
+    return order;
+}
+
+// -----------------------------
+// Menu + print functions
+// -----------------------------
+
+// Prints main menu
+void printMenu() {
+    cout &lt;&lt; &quot;\n1. Load Data Structure.\n&quot;;
+    cout &lt;&lt; &quot;2. Print Course List.\n&quot;;
+    cout &lt;&lt; &quot;3. Print Course.\n&quot;;
+    cout &lt;&lt; &quot;4. Validate Prerequisites.\n&quot;;
+    cout &lt;&lt; &quot;5. Generate Course Completion Order.\n&quot;;
+    cout &lt;&lt; &quot;9. Exit\n\n&quot;;
+}
+
+// Prints all courses alphabetically
+void printSortedCourseList(const unordered_map&lt;string, Course&gt;&amp; index, vector&lt;string&gt; keys) {
+    if (index.empty()) {
+        cout &lt;&lt; &quot;Error: No data loaded yet. Choose option 1 first.\n&quot;;
+        return;
+    }
+
+    sort(keys.begin(), keys.end());
+
+    cout &lt;&lt; &quot;Here is a course list:\n\n&quot;;
+    for (const auto&amp; key : keys) {
+        cout &lt;&lt; key &lt;&lt; &quot;, &quot; &lt;&lt; index.at(key).title &lt;&lt; endl;
+    }
+    cout &lt;&lt; endl;
+}
+
+// Prints info for a single course and its prerequisites
+void printOneCourse(const unordered_map&lt;string, Course&gt;&amp; index, const string&amp; userInput) {
+    if (index.empty()) {
+        cout &lt;&lt; &quot;Error: No data loaded yet. Choose option 1 first.\n&quot;;
+        return;
+    }
+
+    string key = toUpper(userInput);
+    auto it = index.find(key);
+    if (it == index.end()) {
+        cout &lt;&lt; &quot;Error: Course \&quot;&quot; &lt;&lt; userInput &lt;&lt; &quot;\&quot; not found.\n&quot;;
+        return;
+    }
+
+    const Course&amp; c = it-&gt;second;
+    cout &lt;&lt; c.number &lt;&lt; &quot;, &quot; &lt;&lt; c.title &lt;&lt; endl;
+
+    if (c.prereqs.empty()) {
+        cout &lt;&lt; &quot;Prerequisites: None\n\n&quot;;
+        return;
+    }
+
+    cout &lt;&lt; &quot;Prerequisites: &quot;;
+    for (size_t i = 0; i &lt; c.prereqs.size(); i++) {
+        const string&amp; pNum = c.prereqs[i];
+        auto pIt = index.find(pNum);
+        if (pIt != index.end()) {
+            cout &lt;&lt; pIt-&gt;second.number &lt;&lt; &quot; (&quot; &lt;&lt; pIt-&gt;second.title &lt;&lt; &quot;)&quot;;
+        } else {
+            cout &lt;&lt; pNum &lt;&lt; &quot; (Unknown)&quot;;
+        }
+        if (i + 1 &lt; c.prereqs.size()) cout &lt;&lt; &quot;, &quot;;
+    }
+    cout &lt;&lt; &quot;\n\n&quot;;
+}
+
+// -----------------------------
+// Main program
+// -----------------------------
+int main() {
+    unordered_map&lt;string, Course&gt; index;
+    vector&lt;string&gt; allKeys;
+    vector&lt;string&gt; warnings;
+    bool loaded = false;
+
+    cout &lt;&lt; &quot;Welcome to the Course Planner!\n\n&quot;;
+
+    while (true) {
+        printMenu();
+        cout &lt;&lt; &quot;What would you like to do? &quot;;
+
+        string choice;
+        if (!getline(cin, choice)) break;
+        trimInPlace(choice);
+        if (choice.size() != 1 || choice[0] &lt; &#x27;0&#x27; || choice[0] &gt; &#x27;9&#x27;) {
+            cout &lt;&lt; &quot;Please enter a valid menu option.\n&quot;;
+            continue;
+        }
+        int option = choice[0] - &#x27;0&#x27;;
+
+        if (option == 1) {
+            cout &lt;&lt; &quot;Enter file name (press Enter to use default CSV): &quot;;
+            string filename;
+            getline(cin, filename);
+            trimInPlace(filename);
+
+            if (filename.empty()) filename = &quot;CS 300 ABCU_Advising_Program_Input.csv&quot;;
+
+            if (loadCoursesFromFile(filename, index, allKeys, warnings)) {
+                loaded = true;
+                cout &lt;&lt; &quot;Data loaded successfully from \&quot;&quot; &lt;&lt; filename &lt;&lt; &quot;\&quot;.\n&quot;;
+
+                // Show warnings if any
+                for (const auto&amp; w : warnings) cout &lt;&lt; w &lt;&lt; endl;
+            } else {
+                loaded = false;
+                cout &lt;&lt; &quot;Failed to load data. Check the file name or format.\n&quot;;
+            }
+        }
+        else if (option == 2) {
+            if (!loaded) cout &lt;&lt; &quot;Please load data first.\n&quot;;
+            else printSortedCourseList(index, allKeys);
+        }
+        else if (option == 3) {
+            if (!loaded) cout &lt;&lt; &quot;Please load data first.\n&quot;;
+            else {
+                cout &lt;&lt; &quot;Enter course number: &quot;;
+                string courseNum;
+                getline(cin, courseNum);
+                trimInPlace(courseNum);
+                printOneCourse(index, courseNum);
+            }
+        }
+        else if (option == 4 || option == 5) {
+            if (!loaded) { cout &lt;&lt; &quot;Please load data first.\n&quot;; continue; }
+            Graph graph;
+            if (!buildGraph(index, allKeys, graph) || !validateGraph(graph, allKeys)) {
+                cout &lt;&lt; &quot;Cannot generate a valid course plan.\n&quot;;
+                continue;
+            }
+            cout &lt;&lt; &quot;Prerequisites are valid.\n&quot;;
+            if (option == 5) {
+                auto order = topologicalSort(graph, allKeys);
+                cout &lt;&lt; &quot;Course completion order:\n&quot;;
+                for (size_t i = 0; i &lt; order.size(); ++i)
+                    cout &lt;&lt; i + 1 &lt;&lt; &quot;. &quot; &lt;&lt; order[i] &lt;&lt; &quot;, &quot; &lt;&lt; index.at(order[i]).title &lt;&lt; &quot;\n&quot;;
+            }
+        }
+        else if (option == 9) {
+            cout &lt;&lt; &quot;Thank you for using the Course Planner! Goodbye!\n&quot;;
+            break;
+        }
+        else {
+            cout &lt;&lt; option &lt;&lt; &quot; is not a valid option.\n&quot;;
+        }
+    }
+
+    return 0;
+}
+</code></pre></details><h2>Supporting files</h2><details><summary>tests/cycle.csv</summary><p><a href="artifacts/algorithms/tests/cycle.csv">Open source file</a></p><pre><code>A,Alpha,B
+B,Beta,A
+</code></pre></details><details><summary>tests/duplicates.csv</summary><p><a href="artifacts/algorithms/tests/duplicates.csv">Open source file</a></p><pre><code> a ,Alpha
+A,Replacement,B
+B,Beta,A,A
+,Missing ID
+C, 
+D,Delta,
+E,&quot;Broken
+</code></pre></details><details><summary>tests/missing.csv</summary><p><a href="artifacts/algorithms/tests/missing.csv">Open source file</a></p><pre><code>A,Alpha,B
+</code></pre></details><details><summary>tests/results.txt</summary><p><a href="artifacts/algorithms/tests/results.txt">Open source file</a></p><pre><code>valid: PASS
+cycle: PASS
+missing: PASS
+duplicates: PASS
+self: PASS
+</code></pre></details><details><summary>tests/self.csv</summary><p><a href="artifacts/algorithms/tests/self.csv">Open source file</a></p><pre><code>A,Alpha,A
+</code></pre></details><details><summary>tests/valid.csv</summary><p><a href="artifacts/algorithms/tests/valid.csv">Open source file</a></p><pre><code>CS300,Algorithms,CS200,CS250
+CS200,Programming,CS101
+CS250,&quot;Data Structures, Advanced&quot;,CS101
+CS101,Introduction
+</code></pre></details></main><footer><div class="wrap">Anilenis Acosta Batista · Southern New Hampshire University · Computer Science</div></footer></body></html>
