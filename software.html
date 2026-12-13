@@ -1,4 +1,5 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Java Contact Service | Anilenis Acosta Batista</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html">Anilenis Acosta Batista</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="review.html">Code review</a><a href="software.html" aria-current="page">Software engineering</a><a href="algorithms.html">Algorithms</a><a href="databases.html">Databases</a></nav></div></header><main id="main" class="wrap"><p class="eyebrow">CS 499 · Computer Science ePortfolio</p><h1>Java Contact Service</h1><p class="tag">Software design and engineering</p><p>Validation, service refactoring and expanded JUnit coverage.</p><h2>Artifact narrative</h2><div class="notice">Earlier narrative draft shown below. Replace with your final revised narrative and verify the original course term before publishing.</div><h3>Software Design and Engineering</h3><h3>CS 499 Milestone Two — Artifact Enhancement Narrative</h3><h3>Artifact: CS 320 Contact Service (Java) | Original course term:</h3><h3>1. Artifact Description</h3><p>I selected my Contact Service project from CS 320, created during my software testing coursework. The original Java application contains a Contact class for storing and validating contact information, a ContactService class for creating, retrieving, updating, and deleting contacts, and JUnit tests for both classes. It stores contacts in a HashMap using unique contact IDs.</p><h3>2. Why I Selected It and How I Improved It</h3><p>I chose this artifact because it gives me an opportunity to demonstrate object-oriented programming, validation, maintainable design, and software testing. My code review identified three improvements. First, I strengthened validation so required contact IDs, names, and addresses reject empty or whitespace-only input, while preserving the original length limits and phone-number requirements. Second, I refactored ContactService to use one private helper for updating existing contacts instead of repeating the same lookup and missing-contact checks in four methods. The Contact class remains responsible for validating its own fields. Third, I added JUnit tests for blank values, duplicate IDs, invalid updates, missing contacts, and ensuring rejected changes do not overwrite valid data. These improvements make the existing application more reliable and easier to maintain without changing its intended purpose.</p><h3>3. Course Outcomes</h3><p>This enhancement advances Outcome 4 by applying object-oriented design, refactoring, and automated testing to improve a working software solution. It also supports Outcome 5 by strengthening validation and verifying that invalid input is rejected without damaging valid contact data. The narrative contributes to Outcome 2 through clear communication of technical decisions. The work also demonstrates thoughtful evaluation of trade-offs: I retained the HashMap and existing public API rather than introducing features outside the agreed enhancement scope.</p><h3>4. Reflection on the Enhancement Process</h3><p>Enhancing an existing program showed me that improving software quality does not always mean adding new features. A major challenge was making the code more maintainable while keeping the original behavior. By centralizing the repeated contact-update logic, I reduced duplication without moving field validation out of the Contact class. I also learned the importance of testing unsuccessful operations, not only successful ones. For example, tests now check that invalid updates throw an exception and preserve the previous valid value, while attempts to update nonexistent contacts return false. This process helped me better understand how clear class responsibilities, defensive validation, and targeted unit tests work together to support reliable software.</p><h2>Instructor feedback and final refinement</h2><p>The instructor positively evaluated this enhancement and its narrative. No specific technical corrections were requested; the final portfolio emphasizes clear presentation and accurate documentation of the existing work.</p><h2>Original</h2><details><summary>Original/projectone/Contact.java</summary><p><a href="artifacts/software/Original/projectone/Contact.java">Open source file</a></p><pre><code>package projectone;
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Java Contact Service | Anilenis Acosta Batista</title><link href="style.css" rel="stylesheet"/></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html">Anilenis Acosta Batista</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="review.html">Code review</a><a aria-current="page" href="software.html">Software engineering</a><a href="algorithms.html">Algorithms</a><a href="databases.html">Databases</a></nav></div></header><main class="wrap" id="main"><p class="eyebrow">CS 499 · Computer Science ePortfolio</p><h1>Java Contact Service</h1><p class="tag">Software design and engineering</p><p>Validation, service refactoring and expanded JUnit coverage.</p><h2>Artifact narrative</h2><p>Artifact: CS 320 Contact Service (Java)</p><h3>1. Artifact Description</h3><p>I selected my Contact Service project from CS 320, created during my software testing coursework. The original Java application contains a Contact class for storing and validating contact information, a ContactService class for creating, retrieving, updating, and deleting contacts, and JUnit tests for both classes. It stores contacts in a HashMap using unique contact IDs.</p><h3>2. Why I Selected It and How I Improved It</h3><p>I chose this artifact because it gives me an opportunity to demonstrate object-oriented programming, validation, maintainable design, and software testing. My code review identified three improvements. First, I strengthened validation so required contact IDs, names, and addresses reject empty or whitespace-only input, while preserving the original length limits and phone-number requirements. Second, I refactored ContactService to use one private helper for updating existing contacts instead of repeating the same lookup and missing-contact checks in four methods. The Contact class remains responsible for validating its own fields. Third, I added JUnit tests for blank values, duplicate IDs, invalid updates, missing contacts, and ensuring rejected changes do not overwrite valid data. These improvements make the existing application more reliable and easier to maintain without changing its intended purpose.</p><h3>3. Course Outcomes</h3><p>This enhancement advances Outcome 4 by applying object-oriented design, refactoring, and automated testing to improve a working software solution. It also supports Outcome 5 by strengthening validation and verifying that invalid input is rejected without damaging valid contact data. The narrative contributes to Outcome 2 through clear communication of technical decisions. The work also demonstrates thoughtful evaluation of trade-offs: I retained the HashMap and existing public API rather than introducing features outside the agreed enhancement scope.</p><h3>4. Reflection on the Enhancement Process</h3><p>Enhancing an existing program showed me that improving software quality does not always mean adding new features. A major challenge was making the code more maintainable while keeping the original behavior. By centralizing the repeated contact-update logic, I reduced duplication without moving field validation out of the Contact class. I also learned the importance of testing unsuccessful operations, not only successful ones. For example, tests now check that invalid updates throw an exception and preserve the previous valid value, while attempts to update nonexistent contacts return false. This process helped me better understand how clear class responsibilities, defensive validation, and targeted unit tests work together to support reliable software.</p><p><a href="CS499_Milestone_Two_Narrative.pdf">Read the original submitted PDF</a></p><h2>Instructor feedback and final refinement</h2><p>The instructor affirmed that the enhancements aligned with software engineering principles and that the narrative clearly explained the skills developed. This feedback reinforced the focus on validation, maintainability and testing.</p><h2>Original</h2><details><summary>Original/projectone/Contact.java</summary><p><a href="artifacts/software/Original/projectone/Contact.java">Open source file</a></p><pre><code>package projectone;
 
 public class Contact {
 
@@ -70,31 +71,31 @@ public class Contact {
 
     private void validateContactId(String contactId) {
         if (contactId == null || contactId.length() &gt; 10) {
-            throw new IllegalArgumentException(&quot;Contact ID must be non-null and no longer than 10 characters.&quot;);
+            throw new IllegalArgumentException("Contact ID must be non-null and no longer than 10 characters.");
         }
     }
 
     private void validateFirstName(String firstName) {
         if (firstName == null || firstName.length() &gt; 10) {
-            throw new IllegalArgumentException(&quot;First name must be non-null and no longer than 10 characters.&quot;);
+            throw new IllegalArgumentException("First name must be non-null and no longer than 10 characters.");
         }
     }
 
     private void validateLastName(String lastName) {
         if (lastName == null || lastName.length() &gt; 10) {
-            throw new IllegalArgumentException(&quot;Last name must be non-null and no longer than 10 characters.&quot;);
+            throw new IllegalArgumentException("Last name must be non-null and no longer than 10 characters.");
         }
     }
 
     private void validatePhone(String phone) {
-        if (phone == null || phone.length() != 10 || !phone.matches(&quot;\\d{10}&quot;)) {
-            throw new IllegalArgumentException(&quot;Phone must be non-null and exactly 10 digits.&quot;);
+        if (phone == null || phone.length() != 10 || !phone.matches("\\d{10}")) {
+            throw new IllegalArgumentException("Phone must be non-null and exactly 10 digits.");
         }
     }
 
     private void validateAddress(String address) {
         if (address == null || address.length() &gt; 30) {
-            throw new IllegalArgumentException(&quot;Address must be non-null and no longer than 30 characters.&quot;);
+            throw new IllegalArgumentException("Address must be non-null and no longer than 30 characters.");
         }
     }
 }
@@ -124,7 +125,7 @@ public class ContactService {
      */
     public void addContact(String contactId, String firstName, String lastName, String phone, String address) {
         if (contactId == null || contacts.containsKey(contactId)) {
-            throw new IllegalArgumentException(&quot;Contact ID must be non-null and unique.&quot;);
+            throw new IllegalArgumentException("Contact ID must be non-null and unique.");
         }
         Contact newContact = new Contact(contactId, firstName, lastName, phone, address);
         contacts.put(contactId, newContact);
@@ -189,7 +190,7 @@ public class ContactService {
         String id;
         do {
             // Generate a random 10-character string from a UUID
-            id = UUID.randomUUID().toString().replace(&quot;-&quot;, &quot;&quot;).substring(0, 10);
+            id = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
         } while (contacts.containsKey(id));
         return id;
     }
@@ -213,32 +214,32 @@ public class ContactServiceTest {
 
     @Test
     void testAddContactWithGeneratedId() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
         assertNotNull(contact);
         assertNotNull(contact.getContactId());
-        assertEquals(&quot;John&quot;, contact.getFirstName());
-        assertEquals(&quot;Doe&quot;, contact.getLastName());
+        assertEquals("John", contact.getFirstName());
+        assertEquals("Doe", contact.getLastName());
     }
 
     @Test
     void testAddContactWithExplicitId() {
-        contactService.addContact(&quot;ID001&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        Contact contact = contactService.getContact(&quot;ID001&quot;);
+        contactService.addContact("ID001", "John", "Doe", "1234567890", "123 Main");
+        Contact contact = contactService.getContact("ID001");
         assertNotNull(contact);
-        assertEquals(&quot;ID001&quot;, contact.getContactId());
+        assertEquals("ID001", contact.getContactId());
     }
 
     @Test
     void testAddContactWithDuplicateExplicitIdThrowsException() {
-        contactService.addContact(&quot;ID001&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        contactService.addContact("ID001", "John", "Doe", "1234567890", "123 Main");
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            contactService.addContact(&quot;ID001&quot;, &quot;Jane&quot;, &quot;Smith&quot;, &quot;0987654321&quot;, &quot;456 Other&quot;);
+            contactService.addContact("ID001", "Jane", "Smith", "0987654321", "456 Other");
         });
     }
 
     @Test
     void testDeleteExistingContactReturnsTrue() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
         boolean result = contactService.deleteContact(contact.getContactId());
         assertTrue(result);
         assertNull(contactService.getContact(contact.getContactId()));
@@ -246,45 +247,45 @@ public class ContactServiceTest {
 
     @Test
     void testDeleteNonExistingContactReturnsFalse() {
-        boolean result = contactService.deleteContact(&quot;NON_EXISTING&quot;);
+        boolean result = contactService.deleteContact("NON_EXISTING");
         assertFalse(result);
     }
 
     @Test
     void testUpdateFirstNameSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updateFirstName(contact.getContactId(), &quot;Jane&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updateFirstName(contact.getContactId(), "Jane");
         assertTrue(result);
-        assertEquals(&quot;Jane&quot;, contactService.getContact(contact.getContactId()).getFirstName());
+        assertEquals("Jane", contactService.getContact(contact.getContactId()).getFirstName());
     }
 
     @Test
     void testUpdateLastNameSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updateLastName(contact.getContactId(), &quot;Smith&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updateLastName(contact.getContactId(), "Smith");
         assertTrue(result);
-        assertEquals(&quot;Smith&quot;, contactService.getContact(contact.getContactId()).getLastName());
+        assertEquals("Smith", contactService.getContact(contact.getContactId()).getLastName());
     }
 
     @Test
     void testUpdatePhoneSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updatePhone(contact.getContactId(), &quot;0987654321&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updatePhone(contact.getContactId(), "0987654321");
         assertTrue(result);
-        assertEquals(&quot;0987654321&quot;, contactService.getContact(contact.getContactId()).getPhone());
+        assertEquals("0987654321", contactService.getContact(contact.getContactId()).getPhone());
     }
 
     @Test
     void testUpdateAddressSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updateAddress(contact.getContactId(), &quot;456 Other&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updateAddress(contact.getContactId(), "456 Other");
         assertTrue(result);
-        assertEquals(&quot;456 Other&quot;, contactService.getContact(contact.getContactId()).getAddress());
+        assertEquals("456 Other", contactService.getContact(contact.getContactId()).getAddress());
     }
 
     @Test
     void testUpdateNonExistingContactReturnsFalse() {
-        boolean result = contactService.updateFirstName(&quot;NON_EXISTING&quot;, &quot;NewName&quot;);
+        boolean result = contactService.updateFirstName("NON_EXISTING", "NewName");
         assertFalse(result);
     }
 }
@@ -298,60 +299,60 @@ public class ContactTest {
 
     @Test
     void testValidContactCreation() {
-        Contact contact = new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
-        assertEquals(&quot;12345&quot;, contact.getContactId());
-        assertEquals(&quot;John&quot;, contact.getFirstName());
-        assertEquals(&quot;Doe&quot;, contact.getLastName());
-        assertEquals(&quot;1234567890&quot;, contact.getPhone());
-        assertEquals(&quot;123 Main Street&quot;, contact.getAddress());
+        Contact contact = new Contact("12345", "John", "Doe", "1234567890", "123 Main Street");
+        assertEquals("12345", contact.getContactId());
+        assertEquals("John", contact.getFirstName());
+        assertEquals("Doe", contact.getLastName());
+        assertEquals("1234567890", contact.getPhone());
+        assertEquals("123 Main Street", contact.getAddress());
     }
 
     @Test
     void testContactIdCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(null, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact(null, "John", "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testContactIdTooLong() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345678901&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345678901", "John", "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testFirstNameCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, null, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", null, "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testFirstNameTooLong() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;ThisIsMoreThan10&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "ThisIsMoreThan10", "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testLastNameCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, null, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", null, "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testLastNameTooLong() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;ThisIsMoreThan10&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "ThisIsMoreThan10", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testPhoneCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, null, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", null, "123 Main Street");
         });
     }
 
@@ -359,54 +360,54 @@ public class ContactTest {
     void testPhoneMustBeExactlyTenDigits() {
         // Too short
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;12345&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", "12345", "123 Main Street");
         });
 
         // Too long
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;12345678901&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", "12345678901", "123 Main Street");
         });
 
         // Non-numeric
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;12345abcde&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", "12345abcde", "123 Main Street");
         });
     }
 
     @Test
     void testAddressCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, null);
+            new Contact("12345", "John", "Doe", "1234567890", null);
         });
     }
 
     @Test
     void testAddressTooLong() {
-        String longAddress = &quot;1234567890123456789012345678901&quot;; // 31 chars
+        String longAddress = "1234567890123456789012345678901"; // 31 chars
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, longAddress);
+            new Contact("12345", "John", "Doe", "1234567890", longAddress);
         });
     }
 
     @Test
     void testUpdateFieldsValid() {
-        Contact contact = new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        Contact contact = new Contact("12345", "John", "Doe", "1234567890", "123 Main");
 
-        contact.setFirstName(&quot;Jane&quot;);
-        contact.setLastName(&quot;Smith&quot;);
-        contact.setPhone(&quot;0987654321&quot;);
-        contact.setAddress(&quot;456 Other Street&quot;);
+        contact.setFirstName("Jane");
+        contact.setLastName("Smith");
+        contact.setPhone("0987654321");
+        contact.setAddress("456 Other Street");
 
-        assertEquals(&quot;Jane&quot;, contact.getFirstName());
-        assertEquals(&quot;Smith&quot;, contact.getLastName());
-        assertEquals(&quot;0987654321&quot;, contact.getPhone());
-        assertEquals(&quot;456 Other Street&quot;, contact.getAddress());
+        assertEquals("Jane", contact.getFirstName());
+        assertEquals("Smith", contact.getLastName());
+        assertEquals("0987654321", contact.getPhone());
+        assertEquals("456 Other Street", contact.getAddress());
     }
 
     @Test
     void testContactIdNotUpdatable() {
-        Contact contact = new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        assertEquals(&quot;12345&quot;, contact.getContactId());
+        Contact contact = new Contact("12345", "John", "Doe", "1234567890", "123 Main");
+        assertEquals("12345", contact.getContactId());
         // No setter exists for ID; compile-time enforcement
     }
 }
@@ -482,31 +483,31 @@ public class Contact {
 
     private static void validateContactId(String contactId) {
         if (contactId == null || contactId.isBlank() || contactId.length() &gt; 10) {
-            throw new IllegalArgumentException(&quot;Contact ID must be non-null and no longer than 10 characters.&quot;);
+            throw new IllegalArgumentException("Contact ID must be non-null and no longer than 10 characters.");
         }
     }
 
     private static void validateFirstName(String firstName) {
         if (firstName == null || firstName.isBlank() || firstName.length() &gt; 10) {
-            throw new IllegalArgumentException(&quot;First name must be non-null and no longer than 10 characters.&quot;);
+            throw new IllegalArgumentException("First name must be non-null and no longer than 10 characters.");
         }
     }
 
     private static void validateLastName(String lastName) {
         if (lastName == null || lastName.isBlank() || lastName.length() &gt; 10) {
-            throw new IllegalArgumentException(&quot;Last name must be non-null and no longer than 10 characters.&quot;);
+            throw new IllegalArgumentException("Last name must be non-null and no longer than 10 characters.");
         }
     }
 
     private static void validatePhone(String phone) {
-        if (phone == null || phone.length() != 10 || !phone.matches(&quot;[0-9]{10}&quot;)) {
-            throw new IllegalArgumentException(&quot;Phone must be non-null and exactly 10 digits.&quot;);
+        if (phone == null || phone.length() != 10 || !phone.matches("[0-9]{10}")) {
+            throw new IllegalArgumentException("Phone must be non-null and exactly 10 digits.");
         }
     }
 
     private static void validateAddress(String address) {
         if (address == null || address.isBlank() || address.length() &gt; 30) {
-            throw new IllegalArgumentException(&quot;Address must be non-null and no longer than 30 characters.&quot;);
+            throw new IllegalArgumentException("Address must be non-null and no longer than 30 characters.");
         }
     }
 }
@@ -530,7 +531,7 @@ public class ContactService {
 
     public void addContact(String id, String firstName, String lastName, String phone, String address) {
         if (contacts.containsKey(id)) {
-            throw new IllegalArgumentException(&quot;Contact ID must be unique.&quot;);
+            throw new IllegalArgumentException("Contact ID must be unique.");
         }
         Contact contact = new Contact(id, firstName, lastName, phone, address);
         contacts.put(id, contact);
@@ -572,7 +573,7 @@ public class ContactService {
     private String generateUniqueId() {
         String id;
         do {
-            id = UUID.randomUUID().toString().replace(&quot;-&quot;, &quot;&quot;).substring(0, 10);
+            id = UUID.randomUUID().toString().replace("-", "").substring(0, 10);
         } while (contacts.containsKey(id));
         return id;
     }
@@ -595,32 +596,32 @@ public class ContactServiceTest {
 
     @Test
     void testAddContactWithGeneratedId() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
         assertNotNull(contact);
         assertNotNull(contact.getContactId());
-        assertEquals(&quot;John&quot;, contact.getFirstName());
-        assertEquals(&quot;Doe&quot;, contact.getLastName());
+        assertEquals("John", contact.getFirstName());
+        assertEquals("Doe", contact.getLastName());
     }
 
     @Test
     void testAddContactWithExplicitId() {
-        contactService.addContact(&quot;ID001&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        Contact contact = contactService.getContact(&quot;ID001&quot;);
+        contactService.addContact("ID001", "John", "Doe", "1234567890", "123 Main");
+        Contact contact = contactService.getContact("ID001");
         assertNotNull(contact);
-        assertEquals(&quot;ID001&quot;, contact.getContactId());
+        assertEquals("ID001", contact.getContactId());
     }
 
     @Test
     void testAddContactWithDuplicateExplicitIdThrowsException() {
-        contactService.addContact(&quot;ID001&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        contactService.addContact("ID001", "John", "Doe", "1234567890", "123 Main");
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            contactService.addContact(&quot;ID001&quot;, &quot;Jane&quot;, &quot;Smith&quot;, &quot;0987654321&quot;, &quot;456 Other&quot;);
+            contactService.addContact("ID001", "Jane", "Smith", "0987654321", "456 Other");
         });
     }
 
     @Test
     void testDeleteExistingContactReturnsTrue() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
         boolean result = contactService.deleteContact(contact.getContactId());
         assertTrue(result);
         assertNull(contactService.getContact(contact.getContactId()));
@@ -628,90 +629,90 @@ public class ContactServiceTest {
 
     @Test
     void testDeleteNonExistingContactReturnsFalse() {
-        boolean result = contactService.deleteContact(&quot;NON_EXISTING&quot;);
+        boolean result = contactService.deleteContact("NON_EXISTING");
         assertFalse(result);
     }
 
     @Test
     void testUpdateFirstNameSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updateFirstName(contact.getContactId(), &quot;Jane&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updateFirstName(contact.getContactId(), "Jane");
         assertTrue(result);
-        assertEquals(&quot;Jane&quot;, contactService.getContact(contact.getContactId()).getFirstName());
+        assertEquals("Jane", contactService.getContact(contact.getContactId()).getFirstName());
     }
 
     @Test
     void testUpdateLastNameSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updateLastName(contact.getContactId(), &quot;Smith&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updateLastName(contact.getContactId(), "Smith");
         assertTrue(result);
-        assertEquals(&quot;Smith&quot;, contactService.getContact(contact.getContactId()).getLastName());
+        assertEquals("Smith", contactService.getContact(contact.getContactId()).getLastName());
     }
 
     @Test
     void testUpdatePhoneSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updatePhone(contact.getContactId(), &quot;0987654321&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updatePhone(contact.getContactId(), "0987654321");
         assertTrue(result);
-        assertEquals(&quot;0987654321&quot;, contactService.getContact(contact.getContactId()).getPhone());
+        assertEquals("0987654321", contactService.getContact(contact.getContactId()).getPhone());
     }
 
     @Test
     void testUpdateAddressSuccess() {
-        Contact contact = contactService.addContact(&quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        boolean result = contactService.updateAddress(contact.getContactId(), &quot;456 Other&quot;);
+        Contact contact = contactService.addContact("John", "Doe", "1234567890", "123 Main");
+        boolean result = contactService.updateAddress(contact.getContactId(), "456 Other");
         assertTrue(result);
-        assertEquals(&quot;456 Other&quot;, contactService.getContact(contact.getContactId()).getAddress());
+        assertEquals("456 Other", contactService.getContact(contact.getContactId()).getAddress());
     }
 
     @Test
     void testUpdateNonExistingContactReturnsFalse() {
-        boolean result = contactService.updateFirstName(&quot;NON_EXISTING&quot;, &quot;NewName&quot;);
+        boolean result = contactService.updateFirstName("NON_EXISTING", "NewName");
         assertFalse(result);
     }
 
     @Test
     void testInvalidContactCreationDoesNotStoreContact() {
         assertThrows(IllegalArgumentException.class, () -&gt;
-            contactService.addContact(&quot;ID002&quot;, &quot;  &quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;Address&quot;));
-        assertNull(contactService.getContact(&quot;ID002&quot;));
+            contactService.addContact("ID002", "  ", "Doe", "1234567890", "Address"));
+        assertNull(contactService.getContact("ID002"));
     }
 
     @Test
     void testBlankExplicitIdRejected() {
         assertThrows(IllegalArgumentException.class, () -&gt;
-            contactService.addContact(&quot;  &quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;Address&quot;));
+            contactService.addContact("  ", "John", "Doe", "1234567890", "Address"));
     }
 
     @Test
     void testInvalidUpdatesPreserveExistingValues() {
-        contactService.addContact(&quot;ID001&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;Address&quot;);
-        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updateFirstName(&quot;ID001&quot;, &quot; &quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updateLastName(&quot;ID001&quot;, &quot;&quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updatePhone(&quot;ID001&quot;, &quot;123&quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updateAddress(&quot;ID001&quot;, &quot; &quot;));
-        Contact contact = contactService.getContact(&quot;ID001&quot;);
-        assertEquals(&quot;John&quot;, contact.getFirstName());
-        assertEquals(&quot;Doe&quot;, contact.getLastName());
-        assertEquals(&quot;1234567890&quot;, contact.getPhone());
-        assertEquals(&quot;Address&quot;, contact.getAddress());
+        contactService.addContact("ID001", "John", "Doe", "1234567890", "Address");
+        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updateFirstName("ID001", " "));
+        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updateLastName("ID001", ""));
+        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updatePhone("ID001", "123"));
+        assertThrows(IllegalArgumentException.class, () -&gt; contactService.updateAddress("ID001", " "));
+        Contact contact = contactService.getContact("ID001");
+        assertEquals("John", contact.getFirstName());
+        assertEquals("Doe", contact.getLastName());
+        assertEquals("1234567890", contact.getPhone());
+        assertEquals("Address", contact.getAddress());
     }
 
     @Test
     void testAllMissingContactUpdatesReturnFalse() {
-        assertFalse(contactService.updateFirstName(&quot;MISSING&quot;, &quot;Jane&quot;));
-        assertFalse(contactService.updateLastName(&quot;MISSING&quot;, &quot;Smith&quot;));
-        assertFalse(contactService.updatePhone(&quot;MISSING&quot;, &quot;0987654321&quot;));
-        assertFalse(contactService.updateAddress(&quot;MISSING&quot;, &quot;Other&quot;));
-        assertNull(contactService.getContact(&quot;MISSING&quot;));
+        assertFalse(contactService.updateFirstName("MISSING", "Jane"));
+        assertFalse(contactService.updateLastName("MISSING", "Smith"));
+        assertFalse(contactService.updatePhone("MISSING", "0987654321"));
+        assertFalse(contactService.updateAddress("MISSING", "Other"));
+        assertNull(contactService.getContact("MISSING"));
     }
 
     @Test
     void testDuplicateIdDoesNotReplaceExistingContact() {
-        contactService.addContact(&quot;ID001&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;Address&quot;);
+        contactService.addContact("ID001", "John", "Doe", "1234567890", "Address");
         assertThrows(IllegalArgumentException.class, () -&gt;
-            contactService.addContact(&quot;ID001&quot;, &quot;Jane&quot;, &quot;Smith&quot;, &quot;0987654321&quot;, &quot;Other&quot;));
-        assertEquals(&quot;John&quot;, contactService.getContact(&quot;ID001&quot;).getFirstName());
+            contactService.addContact("ID001", "Jane", "Smith", "0987654321", "Other"));
+        assertEquals("John", contactService.getContact("ID001").getFirstName());
     }
 }
 </code></pre></details><details><summary>Enhanced/projectone/ContactTest.java</summary><p><a href="artifacts/software/Enhanced/projectone/ContactTest.java">Open source file</a></p><pre><code>package projectone;
@@ -724,60 +725,60 @@ public class ContactTest {
 
     @Test
     void testValidContactCreation() {
-        Contact contact = new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
-        assertEquals(&quot;12345&quot;, contact.getContactId());
-        assertEquals(&quot;John&quot;, contact.getFirstName());
-        assertEquals(&quot;Doe&quot;, contact.getLastName());
-        assertEquals(&quot;1234567890&quot;, contact.getPhone());
-        assertEquals(&quot;123 Main Street&quot;, contact.getAddress());
+        Contact contact = new Contact("12345", "John", "Doe", "1234567890", "123 Main Street");
+        assertEquals("12345", contact.getContactId());
+        assertEquals("John", contact.getFirstName());
+        assertEquals("Doe", contact.getLastName());
+        assertEquals("1234567890", contact.getPhone());
+        assertEquals("123 Main Street", contact.getAddress());
     }
 
     @Test
     void testContactIdCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(null, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact(null, "John", "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testContactIdTooLong() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345678901&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345678901", "John", "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testFirstNameCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, null, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", null, "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testFirstNameTooLong() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;ThisIsMoreThan10&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "ThisIsMoreThan10", "Doe", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testLastNameCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, null, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", null, "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testLastNameTooLong() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;ThisIsMoreThan10&quot;, &quot;1234567890&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "ThisIsMoreThan10", "1234567890", "123 Main Street");
         });
     }
 
     @Test
     void testPhoneCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, null, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", null, "123 Main Street");
         });
     }
 
@@ -785,76 +786,76 @@ public class ContactTest {
     void testPhoneMustBeExactlyTenDigits() {
         // Too short
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;12345&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", "12345", "123 Main Street");
         });
 
         // Too long
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;12345678901&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", "12345678901", "123 Main Street");
         });
 
         // Non-numeric
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;12345abcde&quot;, &quot;123 Main Street&quot;);
+            new Contact("12345", "John", "Doe", "12345abcde", "123 Main Street");
         });
     }
 
     @Test
     void testAddressCannotBeNull() {
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, null);
+            new Contact("12345", "John", "Doe", "1234567890", null);
         });
     }
 
     @Test
     void testAddressTooLong() {
-        String longAddress = &quot;1234567890123456789012345678901&quot;; // 31 chars
+        String longAddress = "1234567890123456789012345678901"; // 31 chars
         assertThrows(IllegalArgumentException.class, () -&gt; {
-            new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, longAddress);
+            new Contact("12345", "John", "Doe", "1234567890", longAddress);
         });
     }
 
     @Test
     void testUpdateFieldsValid() {
-        Contact contact = new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
+        Contact contact = new Contact("12345", "John", "Doe", "1234567890", "123 Main");
 
-        contact.setFirstName(&quot;Jane&quot;);
-        contact.setLastName(&quot;Smith&quot;);
-        contact.setPhone(&quot;0987654321&quot;);
-        contact.setAddress(&quot;456 Other Street&quot;);
+        contact.setFirstName("Jane");
+        contact.setLastName("Smith");
+        contact.setPhone("0987654321");
+        contact.setAddress("456 Other Street");
 
-        assertEquals(&quot;Jane&quot;, contact.getFirstName());
-        assertEquals(&quot;Smith&quot;, contact.getLastName());
-        assertEquals(&quot;0987654321&quot;, contact.getPhone());
-        assertEquals(&quot;456 Other Street&quot;, contact.getAddress());
+        assertEquals("Jane", contact.getFirstName());
+        assertEquals("Smith", contact.getLastName());
+        assertEquals("0987654321", contact.getPhone());
+        assertEquals("456 Other Street", contact.getAddress());
     }
 
     @Test
     void testContactIdNotUpdatable() {
-        Contact contact = new Contact(&quot;12345&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;123 Main&quot;);
-        assertEquals(&quot;12345&quot;, contact.getContactId());
+        Contact contact = new Contact("12345", "John", "Doe", "1234567890", "123 Main");
+        assertEquals("12345", contact.getContactId());
         // No setter exists for ID; compile-time enforcement
     }
 
     @Test
     void testBlankRequiredFieldsRejected() {
-        assertThrows(IllegalArgumentException.class, () -&gt; new Contact(&quot; &quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;Address&quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; new Contact(&quot;ID1&quot;, &quot;&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;Address&quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; new Contact(&quot;ID1&quot;, &quot;John&quot;, &quot;  &quot;, &quot;1234567890&quot;, &quot;Address&quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; new Contact(&quot;ID1&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;   &quot;));
+        assertThrows(IllegalArgumentException.class, () -&gt; new Contact(" ", "John", "Doe", "1234567890", "Address"));
+        assertThrows(IllegalArgumentException.class, () -&gt; new Contact("ID1", "", "Doe", "1234567890", "Address"));
+        assertThrows(IllegalArgumentException.class, () -&gt; new Contact("ID1", "John", "  ", "1234567890", "Address"));
+        assertThrows(IllegalArgumentException.class, () -&gt; new Contact("ID1", "John", "Doe", "1234567890", "   "));
     }
 
     @Test
     void testInvalidSetterDoesNotOverwriteExistingValue() {
-        Contact contact = new Contact(&quot;ID1&quot;, &quot;John&quot;, &quot;Doe&quot;, &quot;1234567890&quot;, &quot;Address&quot;);
-        assertThrows(IllegalArgumentException.class, () -&gt; contact.setFirstName(&quot;  &quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; contact.setLastName(&quot;&quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; contact.setAddress(&quot;  &quot;));
-        assertThrows(IllegalArgumentException.class, () -&gt; contact.setPhone(&quot;abcdefghij&quot;));
-        assertEquals(&quot;John&quot;, contact.getFirstName());
-        assertEquals(&quot;Doe&quot;, contact.getLastName());
-        assertEquals(&quot;Address&quot;, contact.getAddress());
-        assertEquals(&quot;1234567890&quot;, contact.getPhone());
+        Contact contact = new Contact("ID1", "John", "Doe", "1234567890", "Address");
+        assertThrows(IllegalArgumentException.class, () -&gt; contact.setFirstName("  "));
+        assertThrows(IllegalArgumentException.class, () -&gt; contact.setLastName(""));
+        assertThrows(IllegalArgumentException.class, () -&gt; contact.setAddress("  "));
+        assertThrows(IllegalArgumentException.class, () -&gt; contact.setPhone("abcdefghij"));
+        assertEquals("John", contact.getFirstName());
+        assertEquals("Doe", contact.getLastName());
+        assertEquals("Address", contact.getAddress());
+        assertEquals("1234567890", contact.getPhone());
     }
 }
 </code></pre></details><h2>Supporting files</h2><details><summary>README Milestone 2.txt</summary><p><a href="artifacts/software/README Milestone 2.txt">Open source file</a></p><pre><code>CS 499 Milestone Two — Software Design and Engineering Ani Acosta Batista

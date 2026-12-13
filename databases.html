@@ -1,11 +1,11 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Animal Shelter Dashboard | Anilenis Acosta Batista</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html">Anilenis Acosta Batista</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="review.html">Code review</a><a href="software.html">Software engineering</a><a href="algorithms.html">Algorithms</a><a href="databases.html" aria-current="page">Databases</a></nav></div></header><main id="main" class="wrap"><p class="eyebrow">CS 499 · Computer Science ePortfolio</p><h1>Animal Shelter Dashboard</h1><p class="tag">Databases</p><p>Environment-based credentials, safer CRUD operations and dashboard data handling.</p><h2>Artifact narrative</h2><div class="notice">Earlier narrative draft shown below. Replace with your final revised narrative and verify the original course term before publishing.</div><h3>CS 499 – Milestone Four
-Database Enhancement Narrative</h3><h3>Artifact Description</h3><p>The artifact I selected is the Animal Shelter Dashboard and its Python CRUD module, originally developed during CS 340: Client/Server Development. The application uses MongoDB to store animal shelter records and Python to retrieve and manage those records. The interactive dashboard allows users to filter animals according to rescue requirements and view information through a data table, breed chart, and geographical map.</p><h3>Justification and Improvements</h3><p>I selected this artifact because it demonstrates how database operations can support a practical application. My enhancement focuses on making the existing system more secure, reliable, and maintainable. I replaced hardcoded connection credentials with environment variables and added a connection check. I also strengthened validation for CRUD operations, used the MongoDB $set operator for updates, and prevented empty deletion queries. These safeguards reduce the likelihood of unintended changes to stored records.</p><p>I replaced broad exception handling with MongoDB-specific and BSON error handling and improved the dashboard’s response to empty results, missing fields, and invalid map coordinates. I retained the original rescue filters while separating data preparation into reusable helper functions. Automated tests were added to check valid and invalid CRUD requests and dashboard data handling.</p><h3>Course Outcomes</h3><p>This enhancement supports Outcome 4 by applying appropriate database tools and software engineering techniques to improve an existing application. It also supports Outcome 5 through credential management, input validation, and safeguards against unintended data modification. The documentation and narrative contribute to Outcome 2 by communicating technical decisions clearly. These improvements provide evidence of progress toward my planned outcomes, although final integration testing and instructor feedback remain necessary before publication.</p><h3>Reflection</h3><p>An important lesson from this enhancement is that a database application must do more than successfully retrieve information. It must also protect credentials, validate requests, and respond appropriately when data is missing or a connection fails. One design challenge was maintaining compatibility between the CRUD module and the dashboard while improving how errors are reported. Separating data preparation from the dashboard callbacks also made it easier to test individual behaviors.</p><p>The dashboard helper tests passed and the Python code and notebook cell passed syntax checks. The CRUD tests were prepared using mocked database operations, but execution remains pending because PyMongo was unavailable in the testing environment. I still need to verify the complete application with my MongoDB instance and confirm that the original rescue filters and map work as expected. This experience highlights the importance of testing both individual components and their integration before considering an application ready for real-world use.</p><h2>Instructor feedback and final refinement</h2><p>The instructor positively evaluated this enhancement and its narrative. No specific technical corrections were requested; the final portfolio emphasizes clear presentation and accurate documentation of the existing work.</p><h2>Original</h2><details><summary>original/CRUD_Python_Module.py</summary><p><a href="artifacts/databases/original/CRUD_Python_Module.py">Open source file</a></p><pre><code># Example Python Code to Insert a Document 
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Animal Shelter Dashboard | Anilenis Acosta Batista</title><link href="style.css" rel="stylesheet"/></head><body><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="index.html">Anilenis Acosta Batista</a><nav aria-label="Main navigation"><a href="index.html">Home</a><a href="review.html">Code review</a><a href="software.html">Software engineering</a><a href="algorithms.html">Algorithms</a><a aria-current="page" href="databases.html">Databases</a></nav></div></header><main class="wrap" id="main"><p class="eyebrow">CS 499 · Computer Science ePortfolio</p><h1>Animal Shelter Dashboard</h1><p class="tag">Databases</p><p>Environment-based credentials, safer CRUD operations and dashboard data handling.</p><h2>Artifact narrative</h2><p>Artifact Description</p><p>The artifact I selected is the Animal Shelter Dashboard and its Python CRUD module, originally developed during CS 340: Client/Server Development. The application uses MongoDB to store animal shelter records and Python to retrieve and manage those records. The interactive dashboard allows users to filter animals according to rescue requirements and view information through a data table, breed chart, and geographical map.</p><p>Justification and Improvements</p><p>I selected this artifact because it demonstrates how database operations can support a practical application. My enhancement focuses on making the existing system more secure, reliable, and maintainable. I replaced hardcoded connection credentials with environment variables and added a connection check. I also strengthened validation for CRUD operations, used the MongoDB $set operator for updates, and prevented empty deletion queries. These safeguards reduce the likelihood of unintended changes to stored records.</p><p>I replaced broad exception handling with MongoDB-specific and BSON error handling and improved the dashboard’s response to empty results, missing fields, and invalid map coordinates. I retained the original rescue filters while separating data preparation into reusable helper functions. Automated tests were added to check valid and invalid CRUD requests and dashboard data handling.</p><p>Course Outcomes</p><p>This enhancement supports Outcome 4 by applying appropriate database tools and software engineering techniques to improve an existing application. It also supports Outcome 5 through credential management, input validation, and safeguards against unintended data modification. The documentation and narrative contribute to Outcome 2 by communicating technical decisions clearly. These improvements provide evidence of progress toward my planned outcomes, although final integration testing remains necessary to verify the complete application.</p><p>Reflection</p><p>An important lesson from this enhancement is that a database application must do more than successfully retrieve information. It must also protect credentials, validate requests, and respond appropriately when data is missing or a connection fails. One design challenge was maintaining compatibility between the CRUD module and the dashboard while improving how errors are reported. Separating data preparation from the dashboard callbacks also made it easier to test individual behaviors.</p><p>The dashboard helper tests passed and the Python code and notebook cell passed syntax checks. The CRUD tests were prepared using mocked database operations, but execution remains pending because PyMongo was unavailable in the testing environment. I still need to verify the complete application with my MongoDB instance and confirm that the original rescue filters and map work as expected. This experience highlights the importance of testing both individual components and their integration before considering an application ready for real-world use.</p><p><a href="CS499_Milestone_Four_Narrative.pdf">Read the original submitted PDF</a></p><h2>Instructor feedback and final refinement</h2><p>The instructor recognized improvements in application quality and functionality. This feedback reinforced the focus on security, data integrity and reliability; integration verification remains outstanding.</p><h2>Original</h2><details><summary>original/CRUD_Python_Module.py</summary><p><a href="artifacts/databases/original/CRUD_Python_Module.py">Open source file</a></p><pre><code># Example Python Code to Insert a Document 
 
 from pymongo import MongoClient 
 from bson.objectid import ObjectId 
 
 class AnimalShelter(object): 
-    &quot;&quot;&quot; CRUD operations for Animal collection in MongoDB &quot;&quot;&quot; 
+    """ CRUD operations for Animal collection in MongoDB """ 
 
     def __init__(self, username, password): 
         # Initializing the MongoClient. This helps to access the MongoDB 
@@ -18,64 +18,64 @@ class AnimalShelter(object):
         # 
         USER = username 
         PASS = password 
-        HOST = &#x27;localhost&#x27; 
+        HOST = 'localhost' 
         PORT = 27017 
-        DB = &#x27;aac&#x27; 
-        COL = &#x27;animals&#x27; 
+        DB = 'aac' 
+        COL = 'animals' 
         # 
         # Initialize Connection 
         # 
         try:
-            self.client = MongoClient(&#x27;mongodb://%s:%s@%s:%d/?authSource=admin&#x27; % (USER,PASS,HOST,PORT)) 
-            self.database = self.client[&#x27;%s&#x27; % (DB)] 
-            self.collection = self.database[&#x27;%s&#x27; % (COL)] 
+            self.client = MongoClient('mongodb://%s:%s@%s:%d/?authSource=admin' % (USER,PASS,HOST,PORT)) 
+            self.database = self.client['%s' % (DB)] 
+            self.collection = self.database['%s' % (COL)] 
         except Exception as e:
-            print(f&quot;Error connecting to database: {e}&quot;)
+            print(f"Error connecting to database: {e}")
     # Create a method to return the next available record number for use in the create method
             
     # Complete this create method to implement the C in CRUD. 
     def create(self, data):
-        &quot;&quot;&quot;
+        """
         Insert a document into the MongoDB collection.
         Args:
             data (dict) : Document data to insert
         Returns:
             bool: True if insert is successful, False otherwise
-        &quot;&quot;&quot;
+        """
         try:
             if data is not None: 
                 self.database.animals.insert_one(data)  # data should be dictionary
                 return True
             else: 
-                print(&quot;Error: data parameter is empty&quot;)
+                print("Error: data parameter is empty")
                 return False
         except Exception as e:
-            print(f&quot;Error inserting document: {e}&quot;)
+            print(f"Error inserting document: {e}")
             return False
 
     # Create method to implement the R in CRUD.
     def read(self, query):
-        &quot;&quot;&quot;
+        """
         Query documents from the MongoDB collection.
         
         Args:
             query(dict): Key/value lookup pair for searching documents
         Returns:
             list: List of matching documents if successful, otherwise an empty list
-        &quot;&quot;&quot;
+        """
         try:
             if query is not None:
                 results = self.collection.find(query)
                 return list(results)
             else:
-                print(&quot;Error: query parameter is empty&quot;)
+                print("Error: query parameter is empty")
                 return []
         except Exception as e:
-            print(f&quot;Error reading documents: {e}&quot;)
+            print(f"Error reading documents: {e}")
             return []
     
     def update(self, query, new_values):
-        &quot;&quot;&quot;
+        """
         Update document(s) in the MongoDB collection.
         
         Args:
@@ -84,20 +84,20 @@ class AnimalShelter(object):
             
         Returns:
             int: Number of documents modified
-        &quot;&quot;&quot;
+        """
         try:
             if query is not None and new_values is not None:
                 result = self.collection.update_many(query, new_values)
                 return result.modified_count
             else:
-                print(&quot;Error: query or new_values parameter is empty&quot;)
+                print("Error: query or new_values parameter is empty")
                 return 0
         except Exception as e:
-            print(f&quot;Error updating document: {e}&quot;)
+            print(f"Error updating document: {e}")
             return 0
         
     def delete(self, query):
-        &quot;&quot;&quot;
+        """
         Delete document(s) from the MongoDB collection.\
             
         Args:
@@ -105,16 +105,16 @@ class AnimalShelter(object):
                 
         Returns:
             int: Number of documents deleted
-        &quot;&quot;&quot;
+        """
         try:
             if query is not None:
                 result = self.collection.delete_many(query)
                 return result.deleted_count
             else:
-                print(&quot;Error: query parameter is empty&quot;)
+                print("Error: query parameter is empty")
                 return 0
         except Exception as e:
-            print(f&quot;Error deleting documents: {e}&quot;)
+            print(f"Error deleting documents: {e}")
             return 0</code></pre></details><details><summary>original/ProjectTwoDashboard.ipynb</summary><p><a href="artifacts/databases/original/ProjectTwoDashboard.ipynb">Open source file</a></p><pre><code># Setup the Jupyter version of Dash
 from jupyter_dash import JupyterDash
 
@@ -145,8 +145,8 @@ from CRUD_Python_Module import AnimalShelter
 ###########################
 # FIX ME update with your username and password and CRUD Python module name
 
-username = &quot;[REDACTED]&quot;
-password = &quot;[REDACTED]&quot;
+username = "[REDACTED]"
+password = "[REDACTED]"
 
 # Connect to database via CRUD Module
 db = AnimalShelter(username, password)
@@ -155,14 +155,14 @@ db = AnimalShelter(username, password)
 # sending the read method an empty document requests all documents be returned
 df = pd.DataFrame.from_records(db.read({}))
 
-# MongoDB v5+ is going to return the &#x27;_id&#x27; column and that is going to have an 
-# invlaid object type of &#x27;ObjectID&#x27; - which will cause the data_table to crash - so we remove
+# MongoDB v5+ is going to return the '_id' column and that is going to have an 
+# invlaid object type of 'ObjectID' - which will cause the data_table to crash - so we remove
 # it in the dataframe here. The df.drop command allows us to drop the column. If we do not set
 # inplace=True - it will reeturn a new dataframe that does not contain the dropped column(s)
-df.drop(columns=[&#x27;_id&#x27;],inplace=True)
+df.drop(columns=['_id'],inplace=True)
 
 ## Debug
-# print(len(df.to_dict(orient=&#x27;records&#x27;)))
+# print(len(df.to_dict(orient='records')))
 # print(df.columns)
 
 
@@ -172,77 +172,77 @@ df.drop(columns=[&#x27;_id&#x27;],inplace=True)
 app = JupyterDash(__name__)
 
 #FIX ME Add in Grazioso Salvare’s logo
-image_filename = &#x27;Grazioso Salvare Logo.png&#x27; # replace with your own image
-encoded_image = base64.b64encode(open(image_filename, &#x27;rb&#x27;).read())
+image_filename = 'Grazioso Salvare Logo.png' # replace with your own image
+encoded_image = base64.b64encode(open(image_filename, 'rb').read())
 
 #FIX ME Place the HTML image tag in the line below into the app.layout code according to your design
 #FIX ME Also remember to include a unique identifier such as your name or date
-#html.Img(src=&#x27;data:image/png;base64,{}&#x27;.format(encoded_image.decode()))
+#html.Img(src='data:image/png;base64,{}'.format(encoded_image.decode()))
 
 app.layout = html.Div([
-#    html.Div(id=&#x27;hidden-div&#x27;, style={&#x27;display&#x27;:&#x27;none&#x27;}),
-    html.Center(html.B(html.H1(&#x27;CS-340 Dashboard&#x27;))),
+#    html.Div(id='hidden-div', style={'display':'none'}),
+    html.Center(html.B(html.H1('CS-340 Dashboard'))),
     html.Hr(),
     html.Div([
         
 #FIXME Add in code for the interactive filtering options. For example, Radio buttons, drop down, checkboxes, etc.
     html.Img(
-        src=&#x27;data:image/png;base64,{}&#x27;.format(encoded_image.decode()),
-        style={&#x27;height&#x27;: &#x27;200px&#x27;}
+        src='data:image/png;base64,{}'.format(encoded_image.decode()),
+        style={'height': '200px'}
     ),
-        html.H3(&quot;Anilenis Acosta Batista&quot;),
+        html.H3("Anilenis Acosta Batista"),
         html.Br(),
-        html.Label(&quot;Filter by Rescue Type&quot;),
+        html.Label("Filter by Rescue Type"),
         dcc.RadioItems(
-            id=&#x27;filter-type&#x27;,
+            id='filter-type',
             options=[
-                {&#x27;label&#x27;: &#x27;Reset&#x27;, &#x27;value&#x27;: &#x27;Reset&#x27;},
-                {&#x27;label&#x27;: &#x27;Water Rescue&#x27;, &#x27;value&#x27;: &#x27;Water Rescue&#x27;},
-                {&#x27;label&#x27;: &#x27;Mountain or Wilderness Rescue&#x27;, &#x27;value&#x27;: &#x27;Mountain or Wilderness Rescue&#x27;},
-                {&#x27;label&#x27;: &#x27;Disaster or Individual Tracking&#x27;, &#x27;value&#x27;: &#x27;Disaster or Individual Tracking&#x27;}
+                {'label': 'Reset', 'value': 'Reset'},
+                {'label': 'Water Rescue', 'value': 'Water Rescue'},
+                {'label': 'Mountain or Wilderness Rescue', 'value': 'Mountain or Wilderness Rescue'},
+                {'label': 'Disaster or Individual Tracking', 'value': 'Disaster or Individual Tracking'}
             ],
-            value=&#x27;Reset&#x27;,
+            value='Reset',
             inline=True
         ), 
-    ], style={&#x27;textAlign&#x27;: &#x27;center&#x27;}),
+    ], style={'textAlign': 'center'}),
         
     html.Hr(),
-    dash_table.DataTable(id=&#x27;datatable-id&#x27;,
-                         columns=[{&quot;name&quot;: i, &quot;id&quot;: i, &quot;deletable&quot;: False, &quot;selectable&quot;: True} for i in df.columns],
-                         data=df.to_dict(&#x27;records&#x27;),
+    dash_table.DataTable(id='datatable-id',
+                         columns=[{"name": i, "id": i, "deletable": False, "selectable": True} for i in df.columns],
+                         data=df.to_dict('records'),
 #FIXME: Set up the features for your interactive data table to make it user-friendly for your client
 #If you completed the Module Six Assignment, you can copy in the code you created here 
-       filter_action=&#x27;native&#x27;,
-                         sort_action=&#x27;native&#x27;,
-                         sort_mode=&#x27;multi&#x27;,
-                         row_selectable=&#x27;single&#x27;,
+       filter_action='native',
+                         sort_action='native',
+                         sort_mode='multi',
+                         row_selectable='single',
                          selected_rows=[0],
-                         page_action=&#x27;native&#x27;,
+                         page_action='native',
                          page_current=0,
                          page_size=10,
-                         style_table={&#x27;overflowX&#x27;: &#x27;auto&#x27;},
+                         style_table={'overflowX': 'auto'},
                          style_cell={
-                             &#x27;textAlign&#x27;: &#x27;left&#x27;,
-                             &#x27;minWidth&#x27;: &#x27;120px&#x27;,
-                             &#x27;width&#x27;: &#x27;120px&#x27;,
-                             &#x27;maxWidth&#x27;: &#x27;180px&#x27;,
-                             &#x27;whiteSpace&#x27;: &#x27;normal&#x27;
+                             'textAlign': 'left',
+                             'minWidth': '120px',
+                             'width': '120px',
+                             'maxWidth': '180px',
+                             'whiteSpace': 'normal'
                          }
                         ),
     html.Br(),
     html.Hr(),
 #This sets up the dashboard so that your chart and your geolocation chart are side-by-side
-    html.Div(className=&#x27;row&#x27;,
-         style={&#x27;display&#x27; : &#x27;flex&#x27;},
+    html.Div(className='row',
+         style={'display' : 'flex'},
              children=[
         html.Div(
-            id=&#x27;graph-id&#x27;,
-            className=&#x27;col s12 m6&#x27;,
+            id='graph-id',
+            className='col s12 m6',
 
             ),
         html.Div(
-            id=&#x27;map-id&#x27;,
-            className=&#x27;col s12 m6&#x27;,
+            id='map-id',
+            className='col s12 m6',
             )
         ])
 ])
@@ -254,66 +254,66 @@ app.layout = html.Div([
 
 
     
-@app.callback(Output(&#x27;datatable-id&#x27;,&#x27;data&#x27;),
-              [Input(&#x27;filter-type&#x27;, &#x27;value&#x27;)])
+@app.callback(Output('datatable-id','data'),
+              [Input('filter-type', 'value')])
 def update_dashboard(filter_type):
 ## FIX ME Add code to filter interactive data table with MongoDB queries
 #
 #        
-#        columns=[{&quot;name&quot;: i, &quot;id&quot;: i, &quot;deletable&quot;: False, &quot;selectable&quot;: True} for i in df.columns]
-#        data=df.to_dict(&#x27;records&#x27;)
+#        columns=[{"name": i, "id": i, "deletable": False, "selectable": True} for i in df.columns]
+#        data=df.to_dict('records')
 #       
 #       
 #        return (data,columns)
 
 # Display the breeds of animal based on quantity represented in
 # the data table
-    if filter_type == &#x27;Water Rescue&#x27;:
+    if filter_type == 'Water Rescue':
         dff = pd.DataFrame.from_records(db.read({
-            &quot;animal_type&quot;: &quot;Dog&quot;,
-            &quot;breed&quot;: {&quot;$in&quot;: [&quot;Labrador Retriever Mix&quot;, &quot;Chesapeake Bay Retriever&quot;, &quot;Newfoundland&quot;]},
-            &quot;sex_upon_outcome&quot;: &quot;Intact Female&quot;,
-            &quot;age_upon_outcome_in_weeks&quot;: {&quot;$gte&quot;: 26, &quot;$lte&quot;: 156}
+            "animal_type": "Dog",
+            "breed": {"$in": ["Labrador Retriever Mix", "Chesapeake Bay Retriever", "Newfoundland"]},
+            "sex_upon_outcome": "Intact Female",
+            "age_upon_outcome_in_weeks": {"$gte": 26, "$lte": 156}
         }))
 
-    elif filter_type == &#x27;Mountain or Wilderness Rescue&#x27;:
+    elif filter_type == 'Mountain or Wilderness Rescue':
         dff = pd.DataFrame.from_records(db.read({
-            &quot;animal_type&quot;: &quot;Dog&quot;,
-            &quot;breed&quot;: {&quot;$in&quot;: [&quot;German Shepherd&quot;, &quot;Alaskan Malamute&quot;, &quot;Old English Sheepdog&quot;, &quot;Siberian Husky&quot;, &quot;Rottweiler&quot;]},
-            &quot;sex_upon_outcome&quot;: &quot;Intact Male&quot;,
-            &quot;age_upon_outcome_in_weeks&quot;: {&quot;$gte&quot;: 26, &quot;$lte&quot;: 156}
+            "animal_type": "Dog",
+            "breed": {"$in": ["German Shepherd", "Alaskan Malamute", "Old English Sheepdog", "Siberian Husky", "Rottweiler"]},
+            "sex_upon_outcome": "Intact Male",
+            "age_upon_outcome_in_weeks": {"$gte": 26, "$lte": 156}
         }))
 
-    elif filter_type == &#x27;Disaster or Individual Tracking&#x27;:
+    elif filter_type == 'Disaster or Individual Tracking':
         dff = pd.DataFrame.from_records(db.read({
-            &quot;animal_type&quot;: &quot;Dog&quot;,
-            &quot;breed&quot;: {&quot;$in&quot;: [&quot;Doberman Pinscher&quot;, &quot;German Shepherd&quot;, &quot;Golden Retriever&quot;, &quot;Bloodhound&quot;, &quot;Rottweiler&quot;]},
-            &quot;sex_upon_outcome&quot;: &quot;Intact Male&quot;,
-            &quot;age_upon_outcome_in_weeks&quot;: {&quot;$gte&quot;: 20, &quot;$lte&quot;: 300}
+            "animal_type": "Dog",
+            "breed": {"$in": ["Doberman Pinscher", "German Shepherd", "Golden Retriever", "Bloodhound", "Rottweiler"]},
+            "sex_upon_outcome": "Intact Male",
+            "age_upon_outcome_in_weeks": {"$gte": 20, "$lte": 300}
         }))
 
     else:
         dff = pd.DataFrame.from_records(db.read({}))
 
-    if &#x27;_id&#x27; in dff.columns:
-        dff.drop(columns=[&#x27;_id&#x27;], inplace=True)
+    if '_id' in dff.columns:
+        dff.drop(columns=['_id'], inplace=True)
 
-    return dff.to_dict(&#x27;records&#x27;)
+    return dff.to_dict('records')
 
 @app.callback(
-    Output(&#x27;graph-id&#x27;, &quot;children&quot;),
-    [Input(&#x27;datatable-id&#x27;, &quot;derived_virtual_data&quot;)])
+    Output('graph-id', "children"),
+    [Input('datatable-id', "derived_virtual_data")])
 def update_graphs(viewData):
     ###FIX ME ####
     # add code for chart of your choice (e.g. pie chart) #
 
     #return [
     #    dcc.Graph(            
-    #        figure = px.pie(df, names=&#x27;breed&#x27;, title=&#x27;Preferred Animals&#x27;)
+    #        figure = px.pie(df, names='breed', title='Preferred Animals')
     #    )    
     #]
     if viewData is None or len(viewData) == 0:
-        return [html.P(&quot;No data available to display.&quot;)]
+        return [html.P("No data available to display.")]
 
     dff = pd.DataFrame.from_dict(viewData)
 
@@ -321,20 +321,20 @@ def update_graphs(viewData):
         dcc.Graph(
             figure=px.pie(
                 dff,
-                names=&#x27;breed&#x27;,
-                title=&#x27;Preferred Animals by Breed&#x27;
+                names='breed',
+                title='Preferred Animals by Breed'
             )
         )
     ]
 #This callback will highlight a cell on the data table when the user selects it
 @app.callback(
-    Output(&#x27;datatable-id&#x27;, &#x27;style_data_conditional&#x27;),
-    [Input(&#x27;datatable-id&#x27;, &#x27;selected_columns&#x27;)]
+    Output('datatable-id', 'style_data_conditional'),
+    [Input('datatable-id', 'selected_columns')]
 )
 def update_styles(selected_columns):
     return [{
-        &#x27;if&#x27;: { &#x27;column_id&#x27;: i },
-        &#x27;background_color&#x27;: &#x27;#D2F3FF&#x27;
+        'if': { 'column_id': i },
+        'background_color': '#D2F3FF'
     } for i in selected_columns]
 
 
@@ -346,12 +346,12 @@ def update_styles(selected_columns):
 # one value in the list.
 # The iloc method allows for a row, column notation to pull data from the datatable
 @app.callback(
-    Output(&#x27;map-id&#x27;, &quot;children&quot;),
-    [Input(&#x27;datatable-id&#x27;, &quot;derived_virtual_data&quot;),
-     Input(&#x27;datatable-id&#x27;, &quot;derived_virtual_selected_rows&quot;)])
+    Output('map-id', "children"),
+    [Input('datatable-id', "derived_virtual_data"),
+     Input('datatable-id', "derived_virtual_selected_rows")])
 def update_map(viewData, index):  
     if viewData is None or len(viewData) == 0:
-        return [html.P(&quot;No map data available.&quot;)]
+        return [html.P("No map data available.")]
 
     dff = pd.DataFrame.from_dict(viewData)
 
@@ -363,8 +363,8 @@ def update_map(viewData, index):
         
     # Austin TX is at [30.75,-97.48]
     return [
-        dl.Map(style={&#x27;width&#x27;: &#x27;1000px&#x27;, &#x27;height&#x27;: &#x27;500px&#x27;}, center=[30.75,-97.48], zoom=10, children=[
-            dl.TileLayer(id=&quot;base-layer-id&quot;),
+        dl.Map(style={'width': '1000px', 'height': '500px'}, center=[30.75,-97.48], zoom=10, children=[
+            dl.TileLayer(id="base-layer-id"),
             # Marker with tool tip and popup
             # Column 13 and 14 define the grid-coordinates for the map
             # Column 4 defines the breed for the animal
@@ -372,7 +372,7 @@ def update_map(viewData, index):
             dl.Marker(position=[dff.iloc[row,13],dff.iloc[row,14]], children=[
                 dl.Tooltip(dff.iloc[row,4]),
                 dl.Popup([
-                    html.H1(&quot;Animal Name&quot;),
+                    html.H1("Animal Name"),
                     html.P(dff.iloc[row,9])
                 ])
             ])
@@ -383,7 +383,7 @@ def update_map(viewData, index):
 # Run app and display result in jupyterlab mode, note, if you have previously run a prior app, the default port of 8050 may not be available, if so, try setting an alternate port.
 app.run_server() 
 
-</code></pre></details><h2>Enhanced</h2><details><summary>enhanced/CRUD_Python_Module.py</summary><p><a href="artifacts/databases/enhanced/CRUD_Python_Module.py">Open source file</a></p><pre><code>&quot;&quot;&quot;Validated CRUD operations for the Animal Shelter collection.&quot;&quot;&quot;
+</code></pre></details><h2>Enhanced</h2><details><summary>enhanced/CRUD_Python_Module.py</summary><p><a href="artifacts/databases/enhanced/CRUD_Python_Module.py">Open source file</a></p><pre><code>"""Validated CRUD operations for the Animal Shelter collection."""
 import os
 import logging
 from pymongo import MongoClient
@@ -398,22 +398,22 @@ class AnimalShelter:
         if collection is not None:
             self.collection = collection
             return
-        username = username if username is not None else os.getenv(&#x27;MONGO_USERNAME&#x27;)
-        password = password if password is not None else os.getenv(&#x27;MONGO_PASSWORD&#x27;)
+        username = username if username is not None else os.getenv('MONGO_USERNAME')
+        password = password if password is not None else os.getenv('MONGO_PASSWORD')
         if not username or not password:
-            raise ValueError(&#x27;Set MONGO_USERNAME and MONGO_PASSWORD before connecting.&#x27;)
-        self.client = MongoClient(os.getenv(&#x27;MONGO_HOST&#x27;, &#x27;localhost&#x27;),
-                                  int(os.getenv(&#x27;MONGO_PORT&#x27;, &#x27;27017&#x27;)),
+            raise ValueError('Set MONGO_USERNAME and MONGO_PASSWORD before connecting.')
+        self.client = MongoClient(os.getenv('MONGO_HOST', 'localhost'),
+                                  int(os.getenv('MONGO_PORT', '27017')),
                                   username=username, password=password,
-                                  authSource=os.getenv(&#x27;MONGO_AUTH_SOURCE&#x27;, &#x27;admin&#x27;),
+                                  authSource=os.getenv('MONGO_AUTH_SOURCE', 'admin'),
                                   serverSelectionTimeoutMS=5000)
         try:
-            self.client.admin.command(&#x27;ping&#x27;)
+            self.client.admin.command('ping')
         except PyMongoError:
             self.client.close()
             raise
-        self.database = self.client[&#x27;aac&#x27;]
-        self.collection = self.database[&#x27;animals&#x27;]
+        self.database = self.client['aac']
+        self.collection = self.database['animals']
 
     @staticmethod
     def _valid_dict(value, allow_empty=False):
@@ -422,55 +422,55 @@ class AnimalShelter:
     @staticmethod
     def _failure(operation, error):
         # Do not log raw queries, credentials or server error contents.
-        logger.error(&#x27;%s failed (%s)&#x27;, operation, type(error).__name__)
+        logger.error('%s failed (%s)', operation, type(error).__name__)
 
     def create(self, data):
         if not self._valid_dict(data):
-            logger.warning(&#x27;Create requires a nonempty dictionary.&#x27;)
+            logger.warning('Create requires a nonempty dictionary.')
             return False
         try:
             return self.collection.insert_one(dict(data)).acknowledged
         except (DuplicateKeyError, ConnectionFailure, OperationFailure, InvalidDocument, PyMongoError) as error:
-            self._failure(&#x27;Create&#x27;, error)
+            self._failure('Create', error)
             return False
 
     def read(self, query):
         # Empty read queries intentionally support the dashboard reset.
         if not self._valid_dict(query, allow_empty=True):
-            logger.warning(&#x27;Read requires a dictionary.&#x27;)
+            logger.warning('Read requires a dictionary.')
             return []
         try:
             return list(self.collection.find(query))
         except (ConnectionFailure, OperationFailure, InvalidDocument, PyMongoError) as error:
-            self._failure(&#x27;Read&#x27;, error)
+            self._failure('Read', error)
             raise  # Distinguish a failed query from zero matching records.
 
     def update(self, query, new_values):
         if not self._valid_dict(query) or not self._valid_dict(new_values):
-            logger.warning(&#x27;Update requires nonempty query and values dictionaries.&#x27;)
+            logger.warning('Update requires nonempty query and values dictionaries.')
             return 0
         # Accept plain field values or the existing $set calling convention.
-        values = new_values.get(&#x27;$set&#x27;) if set(new_values) == {&#x27;$set&#x27;} else new_values
+        values = new_values.get('$set') if set(new_values) == {'$set'} else new_values
         if not self._valid_dict(values) or any(
-            not isinstance(key, str) or not key.strip() or key.startswith(&#x27;$&#x27;)
-            or key.split(&#x27;.&#x27;)[0] == &#x27;_id&#x27; or &#x27;\x00&#x27; in key
+            not isinstance(key, str) or not key.strip() or key.startswith('$')
+            or key.split('.')[0] == '_id' or '\x00' in key
             for key in values):
-            logger.warning(&#x27;Update requires valid mutable field names.&#x27;)
+            logger.warning('Update requires valid mutable field names.')
             return 0
         try:
-            return self.collection.update_many(query, {&#x27;$set&#x27;: values}).modified_count
+            return self.collection.update_many(query, {'$set': values}).modified_count
         except (ConnectionFailure, OperationFailure, InvalidDocument, PyMongoError) as error:
-            self._failure(&#x27;Update&#x27;, error)
+            self._failure('Update', error)
             return 0
 
     def delete(self, query):
         if not self._valid_dict(query):
-            logger.warning(&#x27;Delete requires a nonempty query dictionary.&#x27;)
+            logger.warning('Delete requires a nonempty query dictionary.')
             return 0
         try:
             return self.collection.delete_many(query).deleted_count
         except (ConnectionFailure, OperationFailure, InvalidDocument, PyMongoError) as error:
-            self._failure(&#x27;Delete&#x27;, error)
+            self._failure('Delete', error)
             return 0
 </code></pre></details><details><summary>enhanced/ProjectTwoDashboard.ipynb</summary><p><a href="artifacts/databases/enhanced/ProjectTwoDashboard.ipynb">Open source file</a></p><pre><code># Setup the Jupyter version of Dash
 from dash import Dash
@@ -511,14 +511,14 @@ db = AnimalShelter()
 # sending the read method an empty document requests all documents be returned
 df = prepare_records(db.read({}))
 
-# MongoDB v5+ is going to return the &#x27;_id&#x27; column and that is going to have an 
-# invlaid object type of &#x27;ObjectID&#x27; - which will cause the data_table to crash - so we remove
+# MongoDB v5+ is going to return the '_id' column and that is going to have an 
+# invlaid object type of 'ObjectID' - which will cause the data_table to crash - so we remove
 # it in the dataframe here. The df.drop command allows us to drop the column. If we do not set
 # inplace=True - it will reeturn a new dataframe that does not contain the dropped column(s)
 
 
 ## Debug
-# print(len(df.to_dict(orient=&#x27;records&#x27;)))
+# print(len(df.to_dict(orient='records')))
 # print(df.columns)
 
 
@@ -528,81 +528,81 @@ df = prepare_records(db.read({}))
 app = Dash(__name__)
 
 #FIX ME Add in Grazioso Salvare’s logo
-image_filename = &#x27;Grazioso Salvare Logo.png&#x27; # replace with your own image
+image_filename = 'Grazioso Salvare Logo.png' # replace with your own image
 encoded_image = None
 if os.path.isfile(image_filename):
-    with open(image_filename, &#x27;rb&#x27;) as image_file:
+    with open(image_filename, 'rb') as image_file:
         encoded_image = base64.b64encode(image_file.read()).decode()
 
 #FIX ME Place the HTML image tag in the line below into the app.layout code according to your design
 #FIX ME Also remember to include a unique identifier such as your name or date
-#html.Img(src=&#x27;data:image/png;base64,{}&#x27;.format(encoded_image.decode()))
+#html.Img(src='data:image/png;base64,{}'.format(encoded_image.decode()))
 
 app.layout = html.Div([
-#    html.Div(id=&#x27;hidden-div&#x27;, style={&#x27;display&#x27;:&#x27;none&#x27;}),
-    html.Center(html.B(html.H1(&#x27;CS-340 Dashboard&#x27;))),
+#    html.Div(id='hidden-div', style={'display':'none'}),
+    html.Center(html.B(html.H1('CS-340 Dashboard'))),
     html.Hr(),
     html.Div([
         
 #FIXME Add in code for the interactive filtering options. For example, Radio buttons, drop down, checkboxes, etc.
     html.Img(
-        src=&#x27;data:image/png;base64,{}&#x27;.format(encoded_image) if encoded_image else None,
-        style={&#x27;height&#x27;: &#x27;200px&#x27;}
+        src='data:image/png;base64,{}'.format(encoded_image) if encoded_image else None,
+        style={'height': '200px'}
     ),
-        html.H3(&quot;Anilenis Acosta Batista&quot;),
+        html.H3("Anilenis Acosta Batista"),
         html.Br(),
-        html.Label(&quot;Filter by Rescue Type&quot;),
-        html.Div(id=&#x27;filter-status&#x27;, role=&#x27;status&#x27;),
+        html.Label("Filter by Rescue Type"),
+        html.Div(id='filter-status', role='status'),
         dcc.RadioItems(
-            id=&#x27;filter-type&#x27;,
+            id='filter-type',
             options=[
-                {&#x27;label&#x27;: &#x27;Reset&#x27;, &#x27;value&#x27;: &#x27;Reset&#x27;},
-                {&#x27;label&#x27;: &#x27;Water Rescue&#x27;, &#x27;value&#x27;: &#x27;Water Rescue&#x27;},
-                {&#x27;label&#x27;: &#x27;Mountain or Wilderness Rescue&#x27;, &#x27;value&#x27;: &#x27;Mountain or Wilderness Rescue&#x27;},
-                {&#x27;label&#x27;: &#x27;Disaster or Individual Tracking&#x27;, &#x27;value&#x27;: &#x27;Disaster or Individual Tracking&#x27;}
+                {'label': 'Reset', 'value': 'Reset'},
+                {'label': 'Water Rescue', 'value': 'Water Rescue'},
+                {'label': 'Mountain or Wilderness Rescue', 'value': 'Mountain or Wilderness Rescue'},
+                {'label': 'Disaster or Individual Tracking', 'value': 'Disaster or Individual Tracking'}
             ],
-            value=&#x27;Reset&#x27;,
+            value='Reset',
             inline=True
         ), 
-    ], style={&#x27;textAlign&#x27;: &#x27;center&#x27;}),
+    ], style={'textAlign': 'center'}),
         
     html.Hr(),
-    dash_table.DataTable(id=&#x27;datatable-id&#x27;,
-                         columns=[{&quot;name&quot;: i, &quot;id&quot;: i, &quot;deletable&quot;: False, &quot;selectable&quot;: True} for i in df.columns],
-                         data=df.to_dict(&#x27;records&#x27;),
+    dash_table.DataTable(id='datatable-id',
+                         columns=[{"name": i, "id": i, "deletable": False, "selectable": True} for i in df.columns],
+                         data=df.to_dict('records'),
 #FIXME: Set up the features for your interactive data table to make it user-friendly for your client
 #If you completed the Module Six Assignment, you can copy in the code you created here 
-       filter_action=&#x27;native&#x27;,
-                         sort_action=&#x27;native&#x27;,
-                         sort_mode=&#x27;multi&#x27;,
-                         row_selectable=&#x27;single&#x27;,
+       filter_action='native',
+                         sort_action='native',
+                         sort_mode='multi',
+                         row_selectable='single',
                          selected_rows=[0] if not df.empty else [],
-                         page_action=&#x27;native&#x27;,
+                         page_action='native',
                          page_current=0,
                          page_size=10,
-                         style_table={&#x27;overflowX&#x27;: &#x27;auto&#x27;},
+                         style_table={'overflowX': 'auto'},
                          style_cell={
-                             &#x27;textAlign&#x27;: &#x27;left&#x27;,
-                             &#x27;minWidth&#x27;: &#x27;120px&#x27;,
-                             &#x27;width&#x27;: &#x27;120px&#x27;,
-                             &#x27;maxWidth&#x27;: &#x27;180px&#x27;,
-                             &#x27;whiteSpace&#x27;: &#x27;normal&#x27;
+                             'textAlign': 'left',
+                             'minWidth': '120px',
+                             'width': '120px',
+                             'maxWidth': '180px',
+                             'whiteSpace': 'normal'
                          }
                         ),
     html.Br(),
     html.Hr(),
 #This sets up the dashboard so that your chart and your geolocation chart are side-by-side
-    html.Div(className=&#x27;row&#x27;,
-         style={&#x27;display&#x27; : &#x27;flex&#x27;},
+    html.Div(className='row',
+         style={'display' : 'flex'},
              children=[
         html.Div(
-            id=&#x27;graph-id&#x27;,
-            className=&#x27;col s12 m6&#x27;,
+            id='graph-id',
+            className='col s12 m6',
 
             ),
         html.Div(
-            id=&#x27;map-id&#x27;,
-            className=&#x27;col s12 m6&#x27;,
+            id='map-id',
+            className='col s12 m6',
             )
         ])
 ])
@@ -614,15 +614,15 @@ app.layout = html.Div([
 
 
     
-@app.callback(Output(&#x27;datatable-id&#x27;,&#x27;data&#x27;), Output(&#x27;datatable-id&#x27;,&#x27;selected_rows&#x27;),
-              Output(&#x27;filter-status&#x27;,&#x27;children&#x27;),
-              [Input(&#x27;filter-type&#x27;, &#x27;value&#x27;)])
+@app.callback(Output('datatable-id','data'), Output('datatable-id','selected_rows'),
+              Output('filter-status','children'),
+              [Input('filter-type', 'value')])
 def update_dashboard(filter_type):
 ## FIX ME Add code to filter interactive data table with MongoDB queries
 #
 #        
-#        columns=[{&quot;name&quot;: i, &quot;id&quot;: i, &quot;deletable&quot;: False, &quot;selectable&quot;: True} for i in df.columns]
-#        data=df.to_dict(&#x27;records&#x27;)
+#        columns=[{"name": i, "id": i, "deletable": False, "selectable": True} for i in df.columns]
+#        data=df.to_dict('records')
 #       
 #       
 #        return (data,columns)
@@ -630,76 +630,76 @@ def update_dashboard(filter_type):
 # Display the breeds of animal based on quantity represented in
 # the data table
     try:
-        if filter_type == &#x27;Water Rescue&#x27;:
+        if filter_type == 'Water Rescue':
             dff = prepare_records(db.read({
-                &quot;animal_type&quot;: &quot;Dog&quot;,
-                &quot;breed&quot;: {&quot;$in&quot;: [&quot;Labrador Retriever Mix&quot;, &quot;Chesapeake Bay Retriever&quot;, &quot;Newfoundland&quot;]},
-                &quot;sex_upon_outcome&quot;: &quot;Intact Female&quot;,
-                &quot;age_upon_outcome_in_weeks&quot;: {&quot;$gte&quot;: 26, &quot;$lte&quot;: 156}
+                "animal_type": "Dog",
+                "breed": {"$in": ["Labrador Retriever Mix", "Chesapeake Bay Retriever", "Newfoundland"]},
+                "sex_upon_outcome": "Intact Female",
+                "age_upon_outcome_in_weeks": {"$gte": 26, "$lte": 156}
             }))
     
-        elif filter_type == &#x27;Mountain or Wilderness Rescue&#x27;:
+        elif filter_type == 'Mountain or Wilderness Rescue':
             dff = prepare_records(db.read({
-                &quot;animal_type&quot;: &quot;Dog&quot;,
-                &quot;breed&quot;: {&quot;$in&quot;: [&quot;German Shepherd&quot;, &quot;Alaskan Malamute&quot;, &quot;Old English Sheepdog&quot;, &quot;Siberian Husky&quot;, &quot;Rottweiler&quot;]},
-                &quot;sex_upon_outcome&quot;: &quot;Intact Male&quot;,
-                &quot;age_upon_outcome_in_weeks&quot;: {&quot;$gte&quot;: 26, &quot;$lte&quot;: 156}
+                "animal_type": "Dog",
+                "breed": {"$in": ["German Shepherd", "Alaskan Malamute", "Old English Sheepdog", "Siberian Husky", "Rottweiler"]},
+                "sex_upon_outcome": "Intact Male",
+                "age_upon_outcome_in_weeks": {"$gte": 26, "$lte": 156}
             }))
     
-        elif filter_type == &#x27;Disaster or Individual Tracking&#x27;:
+        elif filter_type == 'Disaster or Individual Tracking':
             dff = prepare_records(db.read({
-                &quot;animal_type&quot;: &quot;Dog&quot;,
-                &quot;breed&quot;: {&quot;$in&quot;: [&quot;Doberman Pinscher&quot;, &quot;German Shepherd&quot;, &quot;Golden Retriever&quot;, &quot;Bloodhound&quot;, &quot;Rottweiler&quot;]},
-                &quot;sex_upon_outcome&quot;: &quot;Intact Male&quot;,
-                &quot;age_upon_outcome_in_weeks&quot;: {&quot;$gte&quot;: 20, &quot;$lte&quot;: 300}
+                "animal_type": "Dog",
+                "breed": {"$in": ["Doberman Pinscher", "German Shepherd", "Golden Retriever", "Bloodhound", "Rottweiler"]},
+                "sex_upon_outcome": "Intact Male",
+                "age_upon_outcome_in_weeks": {"$gte": 20, "$lte": 300}
             }))
     
         else:
             dff = prepare_records(db.read({}))
     
     except (PyMongoError, InvalidDocument):
-        return [], [], &#x27;Database query failed. Check the connection and try again.&#x27;
-    return dff.to_dict(&#x27;records&#x27;), [], f&#x27;{len(dff)} matching records.&#x27;
+        return [], [], 'Database query failed. Check the connection and try again.'
+    return dff.to_dict('records'), [], f'{len(dff)} matching records.'
 
 @app.callback(
-    Output(&#x27;graph-id&#x27;, &quot;children&quot;),
-    [Input(&#x27;datatable-id&#x27;, &quot;derived_virtual_data&quot;)])
+    Output('graph-id', "children"),
+    [Input('datatable-id', "derived_virtual_data")])
 def update_graphs(viewData):
     ###FIX ME ####
     # add code for chart of your choice (e.g. pie chart) #
 
     #return [
     #    dcc.Graph(            
-    #        figure = px.pie(df, names=&#x27;breed&#x27;, title=&#x27;Preferred Animals&#x27;)
+    #        figure = px.pie(df, names='breed', title='Preferred Animals')
     #    )    
     #]
     if viewData is None or len(viewData) == 0:
-        return [html.P(&quot;No data available to display.&quot;)]
+        return [html.P("No data available to display.")]
 
     dff = prepare_records(viewData)
 
-    dff = dff[dff[&#x27;breed&#x27;].notna()]
-    dff = dff[dff[&#x27;breed&#x27;].astype(str).str.strip().ne(&#x27;&#x27;)]
+    dff = dff[dff['breed'].notna()]
+    dff = dff[dff['breed'].astype(str).str.strip().ne('')]
     if dff.empty:
-        return [html.P(&#x27;No breed data available.&#x27;)]
+        return [html.P('No breed data available.')]
     return [
         dcc.Graph(
             figure=px.pie(
                 dff,
-                names=&#x27;breed&#x27;,
-                title=&#x27;Preferred Animals by Breed&#x27;
+                names='breed',
+                title='Preferred Animals by Breed'
             )
         )
     ]
 #This callback will highlight a cell on the data table when the user selects it
 @app.callback(
-    Output(&#x27;datatable-id&#x27;, &#x27;style_data_conditional&#x27;),
-    [Input(&#x27;datatable-id&#x27;, &#x27;selected_columns&#x27;)]
+    Output('datatable-id', 'style_data_conditional'),
+    [Input('datatable-id', 'selected_columns')]
 )
 def update_styles(selected_columns):
     return [{
-        &#x27;if&#x27;: { &#x27;column_id&#x27;: i },
-        &#x27;background_color&#x27;: &#x27;#D2F3FF&#x27;
+        'if': { 'column_id': i },
+        'background_color': '#D2F3FF'
     } for i in (selected_columns or [])]
 
 
@@ -711,31 +711,31 @@ def update_styles(selected_columns):
 # one value in the list.
 # The iloc method allows for a row, column notation to pull data from the datatable
 @app.callback(
-    Output(&#x27;map-id&#x27;, &quot;children&quot;),
-    [Input(&#x27;datatable-id&#x27;, &quot;derived_virtual_data&quot;),
-     Input(&#x27;datatable-id&#x27;, &quot;derived_virtual_selected_rows&quot;)])
+    Output('map-id', "children"),
+    [Input('datatable-id', "derived_virtual_data"),
+     Input('datatable-id', "derived_virtual_selected_rows")])
 def update_map(viewData, index):  
     location = selected_location(viewData, index)
     if location is None:
-        return [html.P(&quot;Select an animal with valid map coordinates.&quot;)]
+        return [html.P("Select an animal with valid map coordinates.")]
     position, breed, name = location
-    return [dl.Map(style={&#x27;width&#x27;: &#x27;100%&#x27;, &#x27;height&#x27;: &#x27;500px&#x27;},
+    return [dl.Map(style={'width': '100%', 'height': '500px'},
                    center=position, zoom=10, children=[
         dl.TileLayer(), dl.Marker(position=position, children=[
-            dl.Tooltip(breed), dl.Popup([html.H3(&#x27;Animal Name&#x27;), html.P(name)])])])]
+            dl.Tooltip(breed), dl.Popup([html.H3('Animal Name'), html.P(name)])])])]
 
 # Run app and display result in jupyterlab mode, note, if you have previously run a prior app, the default port of 8050 may not be available, if so, try setting an alternate port.
-app.run(jupyter_mode=&quot;inline&quot;) 
+app.run(jupyter_mode="inline") 
 
-</code></pre></details><details><summary>enhanced/dashboard_helpers.py</summary><p><a href="artifacts/databases/enhanced/dashboard_helpers.py">Open source file</a></p><pre><code>&quot;&quot;&quot;Data preparation independent of Dash callbacks.&quot;&quot;&quot;
+</code></pre></details><details><summary>enhanced/dashboard_helpers.py</summary><p><a href="artifacts/databases/enhanced/dashboard_helpers.py">Open source file</a></p><pre><code>"""Data preparation independent of Dash callbacks."""
 import math
 import pandas as pd
 
-EXPECTED_COLUMNS = [&#x27;animal_id&#x27;, &#x27;animal_type&#x27;, &#x27;breed&#x27;, &#x27;name&#x27;, &#x27;sex_upon_outcome&#x27;,
-                    &#x27;age_upon_outcome_in_weeks&#x27;, &#x27;location_lat&#x27;, &#x27;location_long&#x27;]
+EXPECTED_COLUMNS = ['animal_id', 'animal_type', 'breed', 'name', 'sex_upon_outcome',
+                    'age_upon_outcome_in_weeks', 'location_lat', 'location_long']
 
 def prepare_records(records):
-    frame = pd.DataFrame.from_records(records or []).drop(columns=[&#x27;_id&#x27;], errors=&#x27;ignore&#x27;)
+    frame = pd.DataFrame.from_records(records or []).drop(columns=['_id'], errors='ignore')
     for column in EXPECTED_COLUMNS:
         if column not in frame:
             frame[column] = None
@@ -750,12 +750,12 @@ def selected_location(records, indices):
         return None
     record = records[row]
     try:
-        lat, lon = float(record[&#x27;location_lat&#x27;]), float(record[&#x27;location_long&#x27;])
+        lat, lon = float(record['location_lat']), float(record['location_long'])
     except (KeyError, TypeError, ValueError, OverflowError):
         return None
     if not (math.isfinite(lat) and math.isfinite(lon) and -90 &lt;= lat &lt;= 90 and -180 &lt;= lon &lt;= 180):
         return None
-    return [lat, lon], str(record.get(&#x27;breed&#x27;) or &#x27;Unknown breed&#x27;), str(record.get(&#x27;name&#x27;) or &#x27;Unknown name&#x27;)
+    return [lat, lon], str(record.get('breed') or 'Unknown breed'), str(record.get('name') or 'Unknown name')
 </code></pre></details><details><summary>enhanced/requirements.txt</summary><p><a href="artifacts/databases/enhanced/requirements.txt">Open source file</a></p><pre><code>pymongo&gt;=4.6,&lt;5
 pandas&gt;=1.5,&lt;3
 dash&gt;=2.11,&lt;4
@@ -774,21 +774,21 @@ class CRUDTests(unittest.TestCase):
 
     def test_create(self):
         self.collection.insert_one.return_value.acknowledged = True
-        self.assertTrue(self.db.create({&#x27;name&#x27;: &#x27;Dog&#x27;}))
-        self.collection.insert_one.assert_called_once_with({&#x27;name&#x27;: &#x27;Dog&#x27;})
+        self.assertTrue(self.db.create({'name': 'Dog'}))
+        self.collection.insert_one.assert_called_once_with({'name': 'Dog'})
 
     def test_invalid_create(self):
-        for value in (None, {}, [], &#x27;bad&#x27;):
+        for value in (None, {}, [], 'bad'):
             self.assertFalse(self.db.create(value))
         self.collection.insert_one.assert_not_called()
 
     def test_duplicate(self):
-        self.collection.insert_one.side_effect = DuplicateKeyError(&#x27;duplicate&#x27;)
-        self.assertFalse(self.db.create({&#x27;name&#x27;: &#x27;Dog&#x27;}))
+        self.collection.insert_one.side_effect = DuplicateKeyError('duplicate')
+        self.assertFalse(self.db.create({'name': 'Dog'}))
 
     def test_read_all(self):
-        self.collection.find.return_value = [{&#x27;name&#x27;: &#x27;Dog&#x27;}]
-        self.assertEqual(self.db.read({}), [{&#x27;name&#x27;: &#x27;Dog&#x27;}])
+        self.collection.find.return_value = [{'name': 'Dog'}]
+        self.assertEqual(self.db.read({}), [{'name': 'Dog'}])
         self.collection.find.assert_called_once_with({})
 
     def test_invalid_read(self):
@@ -796,45 +796,45 @@ class CRUDTests(unittest.TestCase):
         self.collection.find.assert_not_called()
 
     def test_read_failure(self):
-        self.collection.find.side_effect = ConnectionFailure(&#x27;offline&#x27;)
+        self.collection.find.side_effect = ConnectionFailure('offline')
         with self.assertRaises(ConnectionFailure):
             self.db.read({})
 
     def test_update(self):
         self.collection.update_many.return_value.modified_count = 2
-        self.assertEqual(self.db.update({&#x27;name&#x27;: &#x27;Dog&#x27;}, {&#x27;name&#x27;: &#x27;Max&#x27;}), 2)
-        self.collection.update_many.assert_called_once_with({&#x27;name&#x27;: &#x27;Dog&#x27;}, {&#x27;$set&#x27;: {&#x27;name&#x27;: &#x27;Max&#x27;}})
+        self.assertEqual(self.db.update({'name': 'Dog'}, {'name': 'Max'}), 2)
+        self.collection.update_many.assert_called_once_with({'name': 'Dog'}, {'$set': {'name': 'Max'}})
 
     def test_explicit_set(self):
         self.collection.update_many.return_value.modified_count = 1
-        self.assertEqual(self.db.update({&#x27;name&#x27;: &#x27;Dog&#x27;}, {&#x27;$set&#x27;: {&#x27;name&#x27;: &#x27;Max&#x27;}}), 1)
-        self.collection.update_many.assert_called_once_with({&#x27;name&#x27;: &#x27;Dog&#x27;}, {&#x27;$set&#x27;: {&#x27;name&#x27;: &#x27;Max&#x27;}})
+        self.assertEqual(self.db.update({'name': 'Dog'}, {'$set': {'name': 'Max'}}), 1)
+        self.collection.update_many.assert_called_once_with({'name': 'Dog'}, {'$set': {'name': 'Max'}})
 
     def test_invalid_update(self):
-        for query, values in [({}, {&#x27;name&#x27;: &#x27;Max&#x27;}), ({&#x27;x&#x27;: 1}, {}), ({&#x27;x&#x27;: 1}, {&#x27;_id&#x27;: 1}), ({&#x27;x&#x27;: 1}, {&#x27;$inc&#x27;: {&#x27;x&#x27;: 1}}), ({&#x27;x&#x27;: 1}, {&#x27;$set&#x27;: {}})]:
+        for query, values in [({}, {'name': 'Max'}), ({'x': 1}, {}), ({'x': 1}, {'_id': 1}), ({'x': 1}, {'$inc': {'x': 1}}), ({'x': 1}, {'$set': {}})]:
             self.assertEqual(self.db.update(query, values), 0)
         self.collection.update_many.assert_not_called()
 
     def test_delete(self):
         self.collection.delete_many.return_value.deleted_count = 1
-        self.assertEqual(self.db.delete({&#x27;name&#x27;: &#x27;Dog&#x27;}), 1)
-        self.collection.delete_many.assert_called_once_with({&#x27;name&#x27;: &#x27;Dog&#x27;})
+        self.assertEqual(self.db.delete({'name': 'Dog'}), 1)
+        self.collection.delete_many.assert_called_once_with({'name': 'Dog'})
 
     def test_invalid_delete(self):
-        for value in (None, {}, [], &#x27;bad&#x27;):
+        for value in (None, {}, [], 'bad'):
             self.assertEqual(self.db.delete(value), 0)
         self.collection.delete_many.assert_not_called()
 
     def test_write_failure(self):
-        self.collection.delete_many.side_effect = ConnectionFailure(&#x27;offline&#x27;)
-        self.assertEqual(self.db.delete({&#x27;name&#x27;: &#x27;Dog&#x27;}), 0)
+        self.collection.delete_many.side_effect = ConnectionFailure('offline')
+        self.assertEqual(self.db.delete({'name': 'Dog'}), 0)
 
-    @patch.dict(&#x27;os.environ&#x27;, {}, clear=True)
+    @patch.dict('os.environ', {}, clear=True)
     def test_missing_credentials(self):
         with self.assertRaises(ValueError):
             AnimalShelter()
 
-if __name__ == &#x27;__main__&#x27;:
+if __name__ == '__main__':
     unittest.main()
 </code></pre></details><details><summary>enhanced/test_dashboard.py</summary><p><a href="artifacts/databases/enhanced/test_dashboard.py">Open source file</a></p><pre><code>import unittest
 from dashboard_helpers import prepare_records, selected_location
@@ -843,28 +843,28 @@ class DashboardTests(unittest.TestCase):
     def test_empty(self):
         frame = prepare_records([])
         self.assertTrue(frame.empty)
-        self.assertIn(&#x27;breed&#x27;, frame.columns)
+        self.assertIn('breed', frame.columns)
 
     def test_missing_fields(self):
-        frame = prepare_records([{&#x27;_id&#x27;: &#x27;abc&#x27;, &#x27;name&#x27;: &#x27;Max&#x27;}])
-        self.assertNotIn(&#x27;_id&#x27;, frame.columns)
-        self.assertIsNone(frame.iloc[0][&#x27;breed&#x27;])
+        frame = prepare_records([{'_id': 'abc', 'name': 'Max'}])
+        self.assertNotIn('_id', frame.columns)
+        self.assertIsNone(frame.iloc[0]['breed'])
 
     def test_nan(self):
-        self.assertIsNone(prepare_records([{&#x27;breed&#x27;: float(&#x27;nan&#x27;)}]).iloc[0][&#x27;breed&#x27;])
+        self.assertIsNone(prepare_records([{'breed': float('nan')}]).iloc[0]['breed'])
 
     def test_valid_location(self):
-        self.assertEqual(selected_location([{&#x27;location_lat&#x27;: &#x27;30.5&#x27;, &#x27;location_long&#x27;: -97.5}], [0]), ([30.5, -97.5], &#x27;Unknown breed&#x27;, &#x27;Unknown name&#x27;))
+        self.assertEqual(selected_location([{'location_lat': '30.5', 'location_long': -97.5}], [0]), ([30.5, -97.5], 'Unknown breed', 'Unknown name'))
 
     def test_invalid_location(self):
-        for record in ({}, {&#x27;location_lat&#x27;: 91, &#x27;location_long&#x27;: 0}, {&#x27;location_lat&#x27;: float(&#x27;nan&#x27;), &#x27;location_long&#x27;: 0}, {&#x27;location_lat&#x27;: 0, &#x27;location_long&#x27;: &#x27;bad&#x27;}):
+        for record in ({}, {'location_lat': 91, 'location_long': 0}, {'location_lat': float('nan'), 'location_long': 0}, {'location_lat': 0, 'location_long': 'bad'}):
             self.assertIsNone(selected_location([record], [0]))
 
     def test_invalid_selection(self):
         for indices in (None, [], [-1], [2]):
             self.assertIsNone(selected_location([{}], indices))
 
-if __name__ == &#x27;__main__&#x27;:
+if __name__ == '__main__':
     unittest.main()
 </code></pre></details><h2>Supporting files</h2><details><summary>TEST_RESULTS.txt</summary><p><a href="artifacts/databases/TEST_RESULTS.txt">Open source file</a></p><pre><code>test_empty (test_dashboard.DashboardTests.test_empty) ... ok
 test_invalid_location (test_dashboard.DashboardTests.test_invalid_location) ... ok
@@ -885,7 +885,7 @@ CRUD tests: not run (PyMongo unavailable). Live dashboard: not run (Dash and Mon
 Original: CS 340 Animal Shelter CRUD module and dashboard. The original notebook is preserved for comparison except credentials are redacted and saved outputs cleared for security. Do not publish the unredacted notebook; rotate the exposed password if still active.
 
 ## Setup
-From the enhanced folder, install `python -m pip install -r requirements.txt`. Start your existing MongoDB server with the `aac.animals` collection and an authorized account. Set environment variables before launching JupyterLab. On PowerShell, use `$env:MONGO_USERNAME = &#x27;your-user&#x27;` and enter the password securely (e.g. `$env:MONGO_PASSWORD = [System.Net.NetworkCredential]::new(&#x27;&#x27;, (Read-Host -AsSecureString &#x27;MongoDB password&#x27;)).Password`). Optional variables: MONGO_HOST (localhost), MONGO_PORT (27017), MONGO_AUTH_SOURCE (admin). Launch `jupyter lab` in the same shell, open ProjectTwoDashboard.ipynb and run the first cell.
+From the enhanced folder, install `python -m pip install -r requirements.txt`. Start your existing MongoDB server with the `aac.animals` collection and an authorized account. Set environment variables before launching JupyterLab. On PowerShell, use `$env:MONGO_USERNAME = 'your-user'` and enter the password securely (e.g. `$env:MONGO_PASSWORD = [System.Net.NetworkCredential]::new('', (Read-Host -AsSecureString 'MongoDB password')).Password`). Optional variables: MONGO_HOST (localhost), MONGO_PORT (27017), MONGO_AUTH_SOURCE (admin). Launch `jupyter lab` in the same shell, open ProjectTwoDashboard.ipynb and run the first cell.
 
 ## Changes
 - Credentials come from environment variables; connection is checked with ping. Explicit constructor credentials remain supported for compatibility.
